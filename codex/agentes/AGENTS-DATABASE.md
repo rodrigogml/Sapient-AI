@@ -70,15 +70,39 @@ spring.jpa.hibernate.naming.physical-strategy=org.hibernate.boot.model.naming.Ph
   - `02-seed.sql`: dados obrigatórios para o sistema iniciar.
   - `03-procedures.sql`: procedures armazenadas necessárias para a base inicial.
   - `04-dev-test-data.sql`: dados apenas para desenvolvimento, teste local ou homologação.
+  - `99-database-version.sql`: versão final da base criada pelo init.
 - A primeira linha do `01-ddl.sql` deve ser somente um comentário com a sugestão de `CREATE DATABASE` usando o nome esperado do database/schema e `CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`.
 - O `01-ddl.sql` não deve conter `CREATE DATABASE` descomentado em nenhum ponto do arquivo.
 - Essa sugestão comentada deve deixar claro onde charset e collation são definidos, evitando repeti-los nos `CREATE TABLE`.
 - Scripts de criação representam uma base nova já atualizada.
 - Toda alteração estrutural deve ser refletida no script de criação.
+- O init deve conter um arquivo final exclusivo para versionamento, preferencialmente `99-database-version.sql`.
+- O arquivo `99-database-version.sql` deve ser o último script obrigatório executado no init.
+- O arquivo `99-database-version.sql` deve criar ou substituir a view `databaseVersion` com a versão final da base criada do zero.
+- Quando ainda não houver update incremental, use a versão inicial `00000000000`.
+- Quando houver updates incrementais, use a versão compacta do último update existente.
+- Quando um novo update for criado, o init correspondente deve ser atualizado para produzir o mesmo estado final, e o `99-database-version.sql` deve ser atualizado para a versão desse novo update.
+- Não registre versões intermediárias nos demais arquivos do init, salvo exigência específica do projeto.
 - Não use `USE`.
 - Não use `IF NOT EXISTS` em `CREATE TABLE`.
 - Não qualifique tabelas, views, procedures, functions, triggers, events ou outros objetos com o nome do schema nos comandos SQL.
 - A única exceção é referência entre schemas exigida pelo projeto, como vínculo de schema tenant para schema global/principal.
+
+## Versionamento de Banco
+
+- A versão do banco deve ser exposta pela view `databaseVersion`.
+- A view deve retornar uma única coluna chamada `version`.
+- A versão de update é derivada do nome do arquivo `YYYYMMDD_XXX_update.sql`, no formato compacto `YYYYMMDDXXX`.
+- Não declare `DEFINER` explicitamente na criação da view.
+- Prefira `SQL SECURITY INVOKER` ao criar ou substituir a view.
+- Use o seguinte formato:
+
+```sql
+CREATE OR REPLACE
+SQL SECURITY INVOKER
+VIEW databaseVersion AS
+SELECT 'YYYYMMDDXXX' AS version;
+```
 
 ## Scripts de Atualização
 
@@ -86,6 +110,9 @@ spring.jpa.hibernate.naming.physical-strategy=org.hibernate.boot.model.naming.Ph
 - Arquivo de update já criado não deve ser alterado por agente de IA.
 - Se um update precisar de correção, crie novo update incremental.
 - Ao alterar estrutura, crie novo arquivo `YYYYMMDD_XXX_update.sql`, com `XXX` incremental por data.
+- Todo update deve terminar atualizando a view `databaseVersion` para a versão compacta do próprio arquivo.
+- A atualização da view deve ser a última instrução lógica do script, fechando o update.
+- Nunca registre a versão antes das alterações estruturais ou de dados do update.
 - Todo update criado por agente de IA deve iniciar com:
 
 ```sql
