@@ -1,1 +1,2 @@
 - Realize toda nova alteração em uma branch própria e integre-a ao `main` exclusivamente por pull request quando autorizado pelo usuário.
+- Edite sempre os arquivos do repositório que consituem o projeto em que está trabalhando, ainda que arquivos com o mesmo nome estejam no ambiente de execução, comum caso este projeto esteja instalado no ambiente. NUNCA edite os arquivos do ambiente sem permissão.
