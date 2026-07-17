@@ -1,0 +1,150 @@
+---
+review_id: "{{REVIEW_ID}}"
+review_branch: "review-{{REVIEW_ID}}"
+status: "{{STATUS}}"
+current_stage: "review-pipeline-2-rules-java-code"
+started_at: "{{STARTED_AT}}"
+completed_at: "{{COMPLETED_AT}}"
+baseline_commit: "{{BASELINE_COMMIT}}"
+reviewed_commit: "{{REVIEWED_COMMIT}}"
+checklist_source_sha256: "{{CHECKLIST_SOURCE_SHA256}}"
+routed_java_agent_sha256: "{{ROUTED_JAVA_AGENT_SHA256}}"
+rule_sources: {{RULE_SOURCES_JSON}}
+java_files: {{JAVA_FILES_JSON}}
+compliant_count: {{COMPLIANT_COUNT}}
+fixed_count: {{FIXED_COUNT}}
+tasked_count: {{TASKED_COUNT}}
+not_applicable_count: {{NOT_APPLICABLE_COUNT}}
+blocked_count: {{BLOCKED_COUNT}}
+tasks_count: {{TASKS_COUNT}}
+---
+
+# Java Code Rules Review: {{REVIEW_ID}}
+
+## 1. Context and Rule Sources
+
+**Scope**: {{SCOPE_NAME}}
+
+| Source | Scope/precedence | SHA-256 or identity |
+|---|---|---|
+| {{RULE_SOURCE}} | {{RULE_SCOPE}} | {{RULE_HASH}} |
+
+## 2. Instruction Drift
+
+{{DRIFT_DESCRIPTION}}
+
+## 3. Execution Checklist
+
+| Rule | Status | Evidence | Action/task |
+|---|---|---|---|
+| JCR-001 | {{JCR_001_STATUS}} | {{JCR_001_EVIDENCE}} | {{JCR_001_ACTION}} |
+| JCR-002 | {{JCR_002_STATUS}} | {{JCR_002_EVIDENCE}} | {{JCR_002_ACTION}} |
+| JCR-003 | {{JCR_003_STATUS}} | {{JCR_003_EVIDENCE}} | {{JCR_003_ACTION}} |
+| JCR-004 | {{JCR_004_STATUS}} | {{JCR_004_EVIDENCE}} | {{JCR_004_ACTION}} |
+| JCR-005 | {{JCR_005_STATUS}} | {{JCR_005_EVIDENCE}} | {{JCR_005_ACTION}} |
+| JCR-006 | {{JCR_006_STATUS}} | {{JCR_006_EVIDENCE}} | {{JCR_006_ACTION}} |
+| JCR-007 | {{JCR_007_STATUS}} | {{JCR_007_EVIDENCE}} | {{JCR_007_ACTION}} |
+| JCR-008 | {{JCR_008_STATUS}} | {{JCR_008_EVIDENCE}} | {{JCR_008_ACTION}} |
+| JCR-009 | {{JCR_009_STATUS}} | {{JCR_009_EVIDENCE}} | {{JCR_009_ACTION}} |
+| JCR-010 | {{JCR_010_STATUS}} | {{JCR_010_EVIDENCE}} | {{JCR_010_ACTION}} |
+| JCR-011 | {{JCR_011_STATUS}} | {{JCR_011_EVIDENCE}} | {{JCR_011_ACTION}} |
+| JCR-012 | {{JCR_012_STATUS}} | {{JCR_012_EVIDENCE}} | {{JCR_012_ACTION}} |
+| JCR-013 | {{JCR_013_STATUS}} | {{JCR_013_EVIDENCE}} | {{JCR_013_ACTION}} |
+| JCR-014 | {{JCR_014_STATUS}} | {{JCR_014_EVIDENCE}} | {{JCR_014_ACTION}} |
+| JCR-015 | {{JCR_015_STATUS}} | {{JCR_015_EVIDENCE}} | {{JCR_015_ACTION}} |
+| JCR-016 | {{JCR_016_STATUS}} | {{JCR_016_EVIDENCE}} | {{JCR_016_ACTION}} |
+| JCR-017 | {{JCR_017_STATUS}} | {{JCR_017_EVIDENCE}} | {{JCR_017_ACTION}} |
+| JCR-018 | {{JCR_018_STATUS}} | {{JCR_018_EVIDENCE}} | {{JCR_018_ACTION}} |
+| JCR-019 | {{JCR_019_STATUS}} | {{JCR_019_EVIDENCE}} | {{JCR_019_ACTION}} |
+| JCR-020 | {{JCR_020_STATUS}} | {{JCR_020_EVIDENCE}} | {{JCR_020_ACTION}} |
+| JCR-021 | {{JCR_021_STATUS}} | {{JCR_021_EVIDENCE}} | {{JCR_021_ACTION}} |
+| JCR-022 | {{JCR_022_STATUS}} | {{JCR_022_EVIDENCE}} | {{JCR_022_ACTION}} |
+| JCR-023 | {{JCR_023_STATUS}} | {{JCR_023_EVIDENCE}} | {{JCR_023_ACTION}} |
+| JCR-024 | {{JCR_024_STATUS}} | {{JCR_024_EVIDENCE}} | {{JCR_024_ACTION}} |
+| JCR-025 | {{JCR_025_STATUS}} | {{JCR_025_EVIDENCE}} | {{JCR_025_ACTION}} |
+| JCR-026 | {{JCR_026_STATUS}} | {{JCR_026_EVIDENCE}} | {{JCR_026_ACTION}} |
+| JCR-027 | {{JCR_027_STATUS}} | {{JCR_027_EVIDENCE}} | {{JCR_027_ACTION}} |
+| JCR-028 | {{JCR_028_STATUS}} | {{JCR_028_EVIDENCE}} | {{JCR_028_ACTION}} |
+| JCR-029 | {{JCR_029_STATUS}} | {{JCR_029_EVIDENCE}} | {{JCR_029_ACTION}} |
+| JCR-030 | {{JCR_030_STATUS}} | {{JCR_030_EVIDENCE}} | {{JCR_030_ACTION}} |
+| JCR-031 | {{JCR_031_STATUS}} | {{JCR_031_EVIDENCE}} | {{JCR_031_ACTION}} |
+| JCR-032 | {{JCR_032_STATUS}} | {{JCR_032_EVIDENCE}} | {{JCR_032_ACTION}} |
+| JCR-033 | {{JCR_033_STATUS}} | {{JCR_033_EVIDENCE}} | {{JCR_033_ACTION}} |
+| JCR-034 | {{JCR_034_STATUS}} | {{JCR_034_EVIDENCE}} | {{JCR_034_ACTION}} |
+| JCR-035 | {{JCR_035_STATUS}} | {{JCR_035_EVIDENCE}} | {{JCR_035_ACTION}} |
+| JCR-036 | {{JCR_036_STATUS}} | {{JCR_036_EVIDENCE}} | {{JCR_036_ACTION}} |
+| JCR-037 | {{JCR_037_STATUS}} | {{JCR_037_EVIDENCE}} | {{JCR_037_ACTION}} |
+| JCR-038 | {{JCR_038_STATUS}} | {{JCR_038_EVIDENCE}} | {{JCR_038_ACTION}} |
+| JCR-039 | {{JCR_039_STATUS}} | {{JCR_039_EVIDENCE}} | {{JCR_039_ACTION}} |
+| JCR-040 | {{JCR_040_STATUS}} | {{JCR_040_EVIDENCE}} | {{JCR_040_ACTION}} |
+| JCR-041 | {{JCR_041_STATUS}} | {{JCR_041_EVIDENCE}} | {{JCR_041_ACTION}} |
+| JCR-042 | {{JCR_042_STATUS}} | {{JCR_042_EVIDENCE}} | {{JCR_042_ACTION}} |
+| JCR-043 | {{JCR_043_STATUS}} | {{JCR_043_EVIDENCE}} | {{JCR_043_ACTION}} |
+| JCR-044 | {{JCR_044_STATUS}} | {{JCR_044_EVIDENCE}} | {{JCR_044_ACTION}} |
+| JCR-045 | {{JCR_045_STATUS}} | {{JCR_045_EVIDENCE}} | {{JCR_045_ACTION}} |
+| JCR-046 | {{JCR_046_STATUS}} | {{JCR_046_EVIDENCE}} | {{JCR_046_ACTION}} |
+| JCR-047 | {{JCR_047_STATUS}} | {{JCR_047_EVIDENCE}} | {{JCR_047_ACTION}} |
+| JCR-048 | {{JCR_048_STATUS}} | {{JCR_048_EVIDENCE}} | {{JCR_048_ACTION}} |
+| JCR-049 | {{JCR_049_STATUS}} | {{JCR_049_EVIDENCE}} | {{JCR_049_ACTION}} |
+| JCR-050 | {{JCR_050_STATUS}} | {{JCR_050_EVIDENCE}} | {{JCR_050_ACTION}} |
+| JCR-051 | {{JCR_051_STATUS}} | {{JCR_051_EVIDENCE}} | {{JCR_051_ACTION}} |
+| JCR-052 | {{JCR_052_STATUS}} | {{JCR_052_EVIDENCE}} | {{JCR_052_ACTION}} |
+| JCR-053 | {{JCR_053_STATUS}} | {{JCR_053_EVIDENCE}} | {{JCR_053_ACTION}} |
+| JCR-054 | {{JCR_054_STATUS}} | {{JCR_054_EVIDENCE}} | {{JCR_054_ACTION}} |
+| JCR-055 | {{JCR_055_STATUS}} | {{JCR_055_EVIDENCE}} | {{JCR_055_ACTION}} |
+| JCR-056 | {{JCR_056_STATUS}} | {{JCR_056_EVIDENCE}} | {{JCR_056_ACTION}} |
+| JCR-057 | {{JCR_057_STATUS}} | {{JCR_057_EVIDENCE}} | {{JCR_057_ACTION}} |
+| JCR-058 | {{JCR_058_STATUS}} | {{JCR_058_EVIDENCE}} | {{JCR_058_ACTION}} |
+| JCR-059 | {{JCR_059_STATUS}} | {{JCR_059_EVIDENCE}} | {{JCR_059_ACTION}} |
+| JCR-060 | {{JCR_060_STATUS}} | {{JCR_060_EVIDENCE}} | {{JCR_060_ACTION}} |
+| JCR-061 | {{JCR_061_STATUS}} | {{JCR_061_EVIDENCE}} | {{JCR_061_ACTION}} |
+| JCR-062 | {{JCR_062_STATUS}} | {{JCR_062_EVIDENCE}} | {{JCR_062_ACTION}} |
+| JCR-063 | {{JCR_063_STATUS}} | {{JCR_063_EVIDENCE}} | {{JCR_063_ACTION}} |
+| JCR-064 | {{JCR_064_STATUS}} | {{JCR_064_EVIDENCE}} | {{JCR_064_ACTION}} |
+| JCR-065 | {{JCR_065_STATUS}} | {{JCR_065_EVIDENCE}} | {{JCR_065_ACTION}} |
+| JCR-066 | {{JCR_066_STATUS}} | {{JCR_066_EVIDENCE}} | {{JCR_066_ACTION}} |
+| JCR-067 | {{JCR_067_STATUS}} | {{JCR_067_EVIDENCE}} | {{JCR_067_ACTION}} |
+| JCR-068 | {{JCR_068_STATUS}} | {{JCR_068_EVIDENCE}} | {{JCR_068_ACTION}} |
+| JCR-069 | {{JCR_069_STATUS}} | {{JCR_069_EVIDENCE}} | {{JCR_069_ACTION}} |
+| JCR-070 | {{JCR_070_STATUS}} | {{JCR_070_EVIDENCE}} | {{JCR_070_ACTION}} |
+| JCR-071 | {{JCR_071_STATUS}} | {{JCR_071_EVIDENCE}} | {{JCR_071_ACTION}} |
+| JCR-072 | {{JCR_072_STATUS}} | {{JCR_072_EVIDENCE}} | {{JCR_072_ACTION}} |
+| JCR-073 | {{JCR_073_STATUS}} | {{JCR_073_EVIDENCE}} | {{JCR_073_ACTION}} |
+| JCR-074 | {{JCR_074_STATUS}} | {{JCR_074_EVIDENCE}} | {{JCR_074_ACTION}} |
+| JCR-075 | {{JCR_075_STATUS}} | {{JCR_075_EVIDENCE}} | {{JCR_075_ACTION}} |
+| JCR-076 | {{JCR_076_STATUS}} | {{JCR_076_EVIDENCE}} | {{JCR_076_ACTION}} |
+| JCR-077 | {{JCR_077_STATUS}} | {{JCR_077_EVIDENCE}} | {{JCR_077_ACTION}} |
+| JCR-078 | {{JCR_078_STATUS}} | {{JCR_078_EVIDENCE}} | {{JCR_078_ACTION}} |
+| JCR-079 | {{JCR_079_STATUS}} | {{JCR_079_EVIDENCE}} | {{JCR_079_ACTION}} |
+| JCR-080 | {{JCR_080_STATUS}} | {{JCR_080_EVIDENCE}} | {{JCR_080_ACTION}} |
+| JCR-081 | {{JCR_081_STATUS}} | {{JCR_081_EVIDENCE}} | {{JCR_081_ACTION}} |
+| JCR-082 | {{JCR_082_STATUS}} | {{JCR_082_EVIDENCE}} | {{JCR_082_ACTION}} |
+| JCR-083 | {{JCR_083_STATUS}} | {{JCR_083_EVIDENCE}} | {{JCR_083_ACTION}} |
+
+{{DYNAMIC_CHECKLIST_ROWS}}
+
+## 4. Direct Fixes
+
+{{DIRECT_FIXES}}
+
+## 5. Deferred Tasks
+
+{{DEFERRED_TASKS}}
+
+## 6. Validation
+
+| Check | Result | Evidence |
+|---|---|---|
+| {{VALIDATION_CHECK}} | {{VALIDATION_RESULT}} | {{VALIDATION_EVIDENCE}} |
+
+## 7. Limitations and Exit Gate
+
+{{LIMITATIONS}}
+
+- [x] All 83 static rules have exactly one result.
+- [x] Dynamic applicable rules were recorded.
+- [x] Direct fixes are limited to included Java files.
+- [x] Complex or uncertain findings became immutable RJ tasks.
+- [x] Previous task contributions remain checksum-valid.
+- [x] Discovery baseline and scope remain unchanged.
+- [x] Relevant project validation passed, or failed fixes were safely reverted and tasked.

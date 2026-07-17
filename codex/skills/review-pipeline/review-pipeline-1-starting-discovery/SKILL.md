@@ -101,4 +101,4 @@ Se o push falhar por autenticacao ou rede, preservar o branch e o commit locais.
 
 ## Entrega
 
-Reportar ID, branch publicado, baseline, funcionalidade escolhida, quantidade de arquivos, justificativa resumida e caminho do discovery. Indicar que o ciclo esta pronto para a proxima skill do review pipeline.
+Reportar ID, branch publicado, baseline, funcionalidade escolhida, quantidade de arquivos, justificativa resumida e caminho do discovery. Indicar `review-pipeline-2-rules-java-code` como proxima etapa; ela registra `not-applicable` quando o escopo nao contem Java.

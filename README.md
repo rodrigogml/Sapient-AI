@@ -56,6 +56,16 @@ codex/
         scripts/
         templates/
         SKILL.md
+      review-pipeline-2-rules-java-code/
+        agents/
+        references/
+        scripts/
+        templates/
+        SKILL.md
+      shared/
+        references/
+        scripts/
+        templates/
 docs/
   briefing/
 ```
@@ -126,15 +136,17 @@ O conjunto `codex/skills/review-pipeline/` conduz revisoes progressivas desde a 
 
 ```mermaid
 flowchart TD
-    A["1. Starting Discovery"] --> B["Proximas etapas de revisao"]
-    B --> C["Correcao e validacao final"]
+    A["1. Starting Discovery"] --> B["2. Rules Java Code"]
+    B --> C["Proximas etapas de revisao"]
+    C --> D["Correcao e validacao final"]
 ```
 
 A etapa disponivel e:
 
 - `review-pipeline-1-starting-discovery`: sincroniza `main`, bloqueia quando existe outra revisao pendente, estuda o repositorio, escolhe uma funcionalidade coesa, cria `reviews/YYYYMMDD_XXX/discovery.md` e publica `review-YYYYMMDD_XXX`.
+- `review-pipeline-2-rules-java-code`: revisa exclusivamente os arquivos Java do escopo contra regras vigentes, corrige violacoes locais de baixo risco e registra trabalho complexo em `reviews/YYYYMMDD_XXX/tasks.md`.
 
-As proximas etapas serao adicionadas progressivamente, mantendo o mesmo baseline e escopo registrados no discovery.
+O diretorio `shared/` define o contrato append-only e o validador de `tasks.md` usado por todas as etapas. As proximas skills serao adicionadas progressivamente, mantendo o mesmo baseline e escopo registrados no discovery.
 
 ### `docs/`
 
