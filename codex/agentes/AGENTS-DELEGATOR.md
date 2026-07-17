@@ -45,6 +45,8 @@ Se houver conflito entre agentes, aplique a instrução mais específica. Se o c
 
 ## Delegação de Skills
 
+Use `review-pipeline-1-starting-discovery` quando o usuário quiser iniciar uma nova revisão progressiva de código, estudar o repositório para escolher automaticamente um escopo ainda pouco revisado ou criar o ciclo inicial em `reviews/`. Não use para continuar uma revisão já iniciada nem para revisar diretamente um pull request.
+
 Use `dev-pipeline-1-discovery-briefing` quando o usuário quiser iniciar um projeto do zero, organizar sua documentação inicial ou alinhar o contexto antes de especificar features.
 
 Use `dev-pipeline-3-specification-specify` quando o usuário quiser descrever e começar o desenvolvimento de uma nova feature que ainda precisa de especificação funcional.

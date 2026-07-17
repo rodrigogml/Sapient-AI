@@ -49,6 +49,13 @@ codex/
         evals/
         templates/
         SKILL.md
+    review-pipeline/
+      review-pipeline-1-starting-discovery/
+        agents/
+        references/
+        scripts/
+        templates/
+        SKILL.md
 docs/
   briefing/
 ```
@@ -68,6 +75,10 @@ Agrupa colecoes de skills para Codex, separando os fluxos reutilizaveis das defi
 ### `codex/skills/dev-pipeline/`
 
 Agrupa skills, agents, referencias, templates e avaliacoes relacionadas ao pipeline de desenvolvimento usado com Codex.
+
+### `codex/skills/review-pipeline/`
+
+Agrupa as skills sequenciais de revisao de codigo. Cada ciclo e iniciado a partir de `main`, executado em branch exclusivo e documentado na pasta `reviews/` do projeto revisado.
 
 ## Fluxo Dev Pipeline
 
@@ -108,6 +119,22 @@ Para mudancas pequenas, o pipeline nao precisa ser aplicado integralmente. A tri
 ### `codex/skills/dev-pipeline/[etapa]/`
 
 Agrupa os arquivos de uma etapa especifica do pipeline. Cada etapa pode conter `SKILL.md`, referencias, templates, agents, evals ou outros arquivos exigidos pela propria skill.
+
+## Fluxo Review Pipeline
+
+O conjunto `codex/skills/review-pipeline/` conduz revisoes progressivas desde a escolha do escopo ate a correcao dos problemas encontrados. O pipeline permite apenas um ciclo pendente por repositorio para evitar escopos concorrentes e conflitos posteriores de merge.
+
+```mermaid
+flowchart TD
+    A["1. Starting Discovery"] --> B["Proximas etapas de revisao"]
+    B --> C["Correcao e validacao final"]
+```
+
+A etapa disponivel e:
+
+- `review-pipeline-1-starting-discovery`: sincroniza `main`, bloqueia quando existe outra revisao pendente, estuda o repositorio, escolhe uma funcionalidade coesa, cria `reviews/YYYYMMDD_XXX/discovery.md` e publica `review-YYYYMMDD_XXX`.
+
+As proximas etapas serao adicionadas progressivamente, mantendo o mesmo baseline e escopo registrados no discovery.
 
 ### `docs/`
 
