@@ -14,6 +14,7 @@ Execute the Spring Boot rules-compliance stage for the active review scope. Insp
 Define `<skill-dir>` as this skill directory and `<pipeline-dir>` as its parent.
 
 - Read `references/java-spring-boot-checklist.md` completely before reviewing.
+- Validate `<pipeline-dir>/shared/pipeline.json` with `shared/scripts/review_pipeline.py` and resolve this stage, its predecessor, and successor from the registry.
 - Use `templates/rules-java-spring-boot.md` for the report.
 - Use `<pipeline-dir>/shared/references/tasks-contract.md`, `shared/templates/stage-fragment.md`, and `shared/scripts/review_tasks.py` for `tasks.md`.
 - Use `scripts/validate_spring_review.py` to validate the checklist and final artifacts.
@@ -22,9 +23,10 @@ Define `<skill-dir>` as this skill directory and `<pipeline-dir>` as its parent.
 
 1. Require a clean synchronized worktree on `review-YYYYMMDD_XXX` with matching upstream.
 2. Require `reviews/<ID>/discovery.md` with matching ID, branch, baseline, and immutable scope.
-3. Require stage 2 completed and a checksum-valid `RJ` contribution in `tasks.md` before starting.
-4. Read the immutable `included_paths`, `scope_roots`, and `baseline_commit`; never expand or rewrite them.
-5. Validate the embedded checklist against the routed Spring agent with explicit allow-drift mode. Convert changed rules into overlays rather than bypassing review.
+3. Require the registry-resolved predecessor completed. When it contributes tasks, require its registry-defined prefix in checksum-valid `tasks.md` before starting.
+4. Require discovery pipeline versions to match the current registry; stop on drift instead of silently changing the cycle contract.
+5. Read the immutable `included_paths`, `scope_roots`, and `baseline_commit`; never expand or rewrite them.
+6. Validate the embedded checklist against the routed Spring agent with explicit allow-drift mode. Convert changed rules into overlays rather than bypassing review.
 
 If `rules-java-spring-boot.md` and the `RS` contribution already validate, report the stage as already complete without modifying or recommitting it.
 
@@ -88,7 +90,7 @@ Use sequential `RS-001` IDs or the exact `_No deferred tasks._` marker. Never ed
 ### 6. Finalize the checkpoint
 
 1. Update only `updated_at`, `current_stage`, and `stage_status` in discovery.
-2. Validate the 85 static rows, dynamic rows, counts, RS references, prior RJ contribution, and task checksums.
+2. Validate the pipeline registry/version, 85 static rows, dynamic rows, counts, RS references, predecessor contribution, and task checksums; pass `--registry <pipeline-dir>/shared/pipeline.json` to the report validator.
 3. Confirm direct changes are inside immutable scope and contain no secret values in review artifacts.
 4. Confirm a not-applicable stage changed no project files.
 5. Commit stage-owned changes with `Review Spring Boot rules for <ID>`.
@@ -96,7 +98,7 @@ Use sequential `RS-001` IDs or the exact `_No deferred tasks._` marker. Never ed
 
 ## Output
 
-Report the review ID, Spring roots, files/evidence checked, result counts, direct fixes, RS tasks, validations, commit, and push result. Point to `rules-java-spring-boot.md` and `tasks.md`. Indicate the next pipeline step only when it exists.
+Report the review ID, Spring roots, files/evidence checked, result counts, direct fixes, RS tasks, validations, commit, and push result. Point to `rules-java-spring-boot.md` and `tasks.md`. Use `review_pipeline.py next` and indicate a next step only when the registry returns one.
 
 ## Guards
 

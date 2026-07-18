@@ -19,6 +19,8 @@ REQUIRED_FIELDS = {
     "review_id",
     "review_branch",
     "status",
+    "pipeline_schema_version",
+    "pipeline_version",
     "current_stage",
     "stage_status",
     "started_at",
@@ -170,7 +172,7 @@ def ensure_string(data: dict[str, Any], field: str) -> str:
     return value
 
 
-def validate_discovery(repo: Path, document: Path) -> None:
+def validate_discovery(repo: Path, document: Path, registry: Path | None = None) -> None:
     root = repository_root(repo)
     path = document if document.is_absolute() else root / document
     path = path.resolve()
@@ -201,6 +203,15 @@ def validate_discovery(repo: Path, document: Path) -> None:
         raise ReviewCycleError("remote_name e baseline_branch devem ser origin e main.")
     if data["status"] != "active" or data["stage_status"] != "completed":
         raise ReviewCycleError("A inicializacao validada deve estar active/completed.")
+    if data["pipeline_schema_version"] != 1 or not re.fullmatch(r"[1-9][0-9]*\.[0-9]+\.[0-9]+", str(data["pipeline_version"])):
+        raise ReviewCycleError("pipeline_schema_version/pipeline_version invalidos.")
+    if registry is not None:
+        try:
+            registry_data = json.loads(registry.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            raise ReviewCycleError("O registro do pipeline nao contem JSON valido.") from exc
+        if data["pipeline_schema_version"] != registry_data.get("schema_version") or data["pipeline_version"] != registry_data.get("pipeline_version"):
+            raise ReviewCycleError("A versao do pipeline no discovery diverge do registro atual.")
     if data["current_stage"] != "review-pipeline-1-starting-discovery":
         raise ReviewCycleError("current_stage nao corresponde a esta skill.")
     if data["selection_mode"] not in {"automatic", "consultative", "user-specified"}:
@@ -268,6 +279,7 @@ def build_parser() -> argparse.ArgumentParser:
     validate_parser = subparsers.add_parser("validate", help="Validate a discovery document")
     validate_parser.add_argument("--repo", type=Path, default=Path.cwd())
     validate_parser.add_argument("--document", type=Path, required=True)
+    validate_parser.add_argument("--registry", type=Path, required=True)
     return parser
 
 
@@ -283,7 +295,7 @@ def main() -> int:
             if pending:
                 return 2
         elif args.command == "validate":
-            validate_discovery(repo, args.document)
+            validate_discovery(repo, args.document, args.registry)
             print("Discovery valido.")
         return 0
     except ReviewCycleError as exc:

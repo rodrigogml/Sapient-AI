@@ -14,6 +14,7 @@ Execute the Java rules-compliance stage for the active review scope. Preserve th
 Define `<skill-dir>` as this skill directory and `<pipeline-dir>` as its parent.
 
 - Read `references/java-code-checklist.md` completely before reviewing code.
+- Validate `<pipeline-dir>/shared/pipeline.json` with `shared/scripts/review_pipeline.py` and resolve this stage, its predecessor, and successor from the registry.
 - Use `templates/rules-java-code.md` for the stage report.
 - Use `<pipeline-dir>/shared/references/tasks-contract.md`, `shared/templates/stage-fragment.md`, and `shared/scripts/review_tasks.py` for `tasks.md`.
 - Use `scripts/validate_java_review.py` to validate the checklist and final artifacts.
@@ -21,7 +22,7 @@ Define `<skill-dir>` as this skill directory and `<pipeline-dir>` as its parent.
 ## Preconditions
 
 1. Require a clean worktree and current branch `review-YYYYMMDD_XXX` with matching upstream.
-2. Require `reviews/<ID>/discovery.md` with `status: "active"`, completed starting-discovery stage, and matching `review_id`/branch.
+2. Require `reviews/<ID>/discovery.md` with `status: "active"`, the registry-resolved predecessor completed, matching `review_id`/branch, and pipeline versions matching the current registry.
 3. Require the current branch to contain no commits or files outside this review cycle that are not already published.
 4. Read only the immutable `included_paths`, `scope_roots`, and `baseline_commit` from discovery. Never expand them.
 5. Run checklist validation against the routed Java agent before analysis, using the explicit allow-drift mode so changed rules become overlays instead of bypassing review.
@@ -93,7 +94,7 @@ Never edit an existing stage block. Recommendations are candidates only; the fut
 ### 5. Finalize the checkpoint
 
 1. Update only `updated_at`, `current_stage`, and `stage_status` in discovery.
-2. Validate `tasks.md`, the 83-rule checklist, report counts, task references, and absence of placeholders.
+2. Validate the pipeline registry/version, `tasks.md`, the 83-rule checklist, report counts, task references, and absence of placeholders; pass `--registry <pipeline-dir>/shared/pipeline.json` to the report validator.
 3. Confirm changed code is Java and within discovery scope.
 4. Confirm no source change exists for a `not-applicable` stage.
 5. Commit only stage-owned changes with `Review Java code rules for <ID>`.
@@ -101,7 +102,7 @@ Never edit an existing stage block. Recommendations are candidates only; the fut
 
 ## Output
 
-Report the review ID, Java files checked, compliant/fixed/tasked/not-applicable/blocked counts, direct fixes, RJ task IDs, validations, commit, and push result. Point to `rules-java-code.md` and `tasks.md`. Indicate `review-pipeline-3-rules-java-spring-boot` as the next stage; it records `not-applicable` when the scope does not intersect a Spring Boot project.
+Report the review ID, Java files checked, compliant/fixed/tasked/not-applicable/blocked counts, direct fixes, RJ task IDs, validations, commit, and push result. Point to `rules-java-code.md` and `tasks.md`. Use `review_pipeline.py next` to identify the next implemented stage; do not hardcode it.
 
 ## Guards
 

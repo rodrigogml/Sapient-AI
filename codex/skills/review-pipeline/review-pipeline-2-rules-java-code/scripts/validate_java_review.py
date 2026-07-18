@@ -89,12 +89,26 @@ def load_tasks_module(script: Path):
     return module
 
 
-def validate_report(report: Path, discovery: Path, tasks: Path, checklist: Path, tasks_script: Path) -> None:
+def validate_report(
+    report: Path,
+    discovery: Path,
+    tasks: Path,
+    checklist: Path,
+    tasks_script: Path,
+    registry: Path | None = None,
+) -> None:
     report_content = report.read_text(encoding="utf-8")
     if "{{" in report_content or "}}" in report_content:
         raise JavaReviewError("Report contains unresolved placeholders.")
     report_data = frontmatter(report_content)
     discovery_data = frontmatter(discovery.read_text(encoding="utf-8"))
+    if registry is not None:
+        try:
+            registry_data = json.loads(registry.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            raise JavaReviewError("Pipeline registry is not valid JSON.") from exc
+        if discovery_data.get("pipeline_schema_version") != registry_data.get("schema_version") or discovery_data.get("pipeline_version") != registry_data.get("pipeline_version"):
+            raise JavaReviewError("Discovery pipeline version does not match the registry.")
     required = {
         "review_id", "review_branch", "status", "current_stage", "started_at", "completed_at",
         "baseline_commit", "reviewed_commit", "checklist_source_sha256", "routed_java_agent_sha256",
@@ -192,6 +206,7 @@ def build_parser() -> argparse.ArgumentParser:
     report_parser.add_argument("--tasks", type=Path, required=True)
     report_parser.add_argument("--checklist", type=Path, required=True)
     report_parser.add_argument("--tasks-script", type=Path, required=True)
+    report_parser.add_argument("--registry", type=Path, required=True)
     return parser
 
 
@@ -210,7 +225,7 @@ def main() -> int:
                 "drift": actual_hash is not None and actual_hash != expected_hash,
             }, indent=2))
         else:
-            validate_report(args.report, args.discovery, args.tasks, args.checklist, args.tasks_script)
+            validate_report(args.report, args.discovery, args.tasks, args.checklist, args.tasks_script, args.registry)
             print("Java review artifacts are valid.")
         return 0
     except (OSError, JavaReviewError, RuntimeError) as exc:

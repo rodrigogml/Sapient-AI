@@ -4,6 +4,8 @@
 
 `reviews/<review-id>/tasks.md` is the cumulative, auditable backlog for one review cycle. Review stages append immutable contributions. Only the final executor may add decisions to the executor ledger.
 
+Stage order, report ownership, applicability, and task prefixes come from `shared/pipeline.json`. Validate that registry before creating or appending contributions; never invent a prefix outside it.
+
 ## Ownership
 
 - A stage owns exactly one contribution block and one task prefix.

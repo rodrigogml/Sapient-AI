@@ -12,6 +12,7 @@ from pathlib import Path
 
 
 MODULE_PATH = Path(__file__).with_name("review_cycle.py")
+REGISTRY = MODULE_PATH.parents[2] / "shared" / "pipeline.json"
 SPEC = importlib.util.spec_from_file_location("review_cycle", MODULE_PATH)
 assert SPEC and SPEC.loader
 review_cycle = importlib.util.module_from_spec(SPEC)
@@ -121,6 +122,8 @@ class ReviewCycleTest(unittest.TestCase):
             "review_id": review_id,
             "review_branch": branch,
             "status": "active",
+            "pipeline_schema_version": 1,
+            "pipeline_version": "1.0.0",
             "current_stage": "review-pipeline-1-starting-discovery",
             "stage_status": "completed",
             "started_at": "2026-07-17T10:00:00-03:00",
@@ -146,7 +149,7 @@ class ReviewCycleTest(unittest.TestCase):
         document = directory / "discovery.md"
         document.write_text("\n".join(lines), encoding="utf-8")
 
-        review_cycle.validate_discovery(self.repo, document)
+        review_cycle.validate_discovery(self.repo, document, REGISTRY)
 
     def test_validate_discovery_rejects_out_of_budget_scope(self) -> None:
         baseline = git(self.repo, "rev-parse", "main")
@@ -162,6 +165,8 @@ class ReviewCycleTest(unittest.TestCase):
                     f'review_id: "{review_id}"',
                     f'review_branch: "review-{review_id}"',
                     'status: "active"',
+                    "pipeline_schema_version: 1",
+                    'pipeline_version: "1.0.0"',
                     'current_stage: "review-pipeline-1-starting-discovery"',
                     'stage_status: "completed"',
                     'started_at: "2026-07-17T10:00:00-03:00"',
@@ -186,7 +191,7 @@ class ReviewCycleTest(unittest.TestCase):
         )
 
         with self.assertRaisesRegex(review_cycle.ReviewCycleError, "10 a 30"):
-            review_cycle.validate_discovery(self.repo, document)
+            review_cycle.validate_discovery(self.repo, document, REGISTRY)
 
 
 if __name__ == "__main__":

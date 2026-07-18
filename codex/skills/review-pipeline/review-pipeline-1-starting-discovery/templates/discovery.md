@@ -2,6 +2,8 @@
 review_id: "{{REVIEW_ID}}"
 review_branch: "review-{{REVIEW_ID}}"
 status: "active"
+pipeline_schema_version: 1
+pipeline_version: "{{PIPELINE_VERSION}}"
 current_stage: "review-pipeline-1-starting-discovery"
 stage_status: "completed"
 started_at: "{{STARTED_AT}}"

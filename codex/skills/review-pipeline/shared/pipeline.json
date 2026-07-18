@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "pipeline_id": "review-pipeline",
+  "pipeline_version": "1.0.0",
+  "review_directory": "reviews",
+  "review_id_pattern": "^[0-9]{8}_[0-9]{3}$",
+  "branch_pattern": "^review-[0-9]{8}_[0-9]{3}$",
+  "single_active_review": true,
+  "stages": [
+    {
+      "order": 1,
+      "id": "review-pipeline-1-starting-discovery",
+      "lifecycle": "implemented",
+      "predecessor": null,
+      "mandatory_checkpoint": true,
+      "skill_directory": "review-pipeline-1-starting-discovery",
+      "report": "discovery.md",
+      "report_template": "review-pipeline-1-starting-discovery/templates/discovery.md",
+      "contributes_tasks": false,
+      "task_prefix": null,
+      "applicability": {
+        "mode": "always",
+        "description": "Inicializa todo ciclo de revisão."
+      }
+    },
+    {
+      "order": 2,
+      "id": "review-pipeline-2-rules-java-code",
+      "lifecycle": "implemented",
+      "predecessor": "review-pipeline-1-starting-discovery",
+      "mandatory_checkpoint": true,
+      "skill_directory": "review-pipeline-2-rules-java-code",
+      "report": "rules-java-code.md",
+      "report_template": "review-pipeline-2-rules-java-code/templates/rules-java-code.md",
+      "contributes_tasks": true,
+      "task_prefix": "RJ",
+      "applicability": {
+        "mode": "file-extension",
+        "extensions": [".java"],
+        "description": "Revisa arquivos Java do escopo; registra not-applicable quando não houver Java."
+      }
+    },
+    {
+      "order": 3,
+      "id": "review-pipeline-3-rules-java-spring-boot",
+      "lifecycle": "implemented",
+      "predecessor": "review-pipeline-2-rules-java-code",
+      "mandatory_checkpoint": true,
+      "skill_directory": "review-pipeline-3-rules-java-spring-boot",
+      "report": "rules-java-spring-boot.md",
+      "report_template": "review-pipeline-3-rules-java-spring-boot/templates/rules-java-spring-boot.md",
+      "contributes_tasks": true,
+      "task_prefix": "RS",
+      "applicability": {
+        "mode": "spring-boot-project",
+        "evidence": ["spring-boot-maven-plugin", "org.springframework.boot", "@SpringBootApplication"],
+        "description": "Revisa projetos Spring Boot intersectados pelo escopo; registra not-applicable sem evidência Spring Boot."
+      }
+    }
+  ]
+}

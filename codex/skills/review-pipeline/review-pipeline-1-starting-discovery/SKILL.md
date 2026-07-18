@@ -25,7 +25,8 @@ Usar a data local no inicio do ciclo. Reiniciar `XXX` em `000` a cada dia e calc
 
 ## Recursos obrigatorios
 
-- Definir `<skill-dir>` como o diretorio que contem este `SKILL.md`; os scripts nao ficam no repositorio revisado.
+- Definir `<skill-dir>` como o diretorio que contem este `SKILL.md` e `<pipeline-dir>` como seu diretorio pai; os scripts nao ficam no repositorio revisado.
+- Validar `<pipeline-dir>/shared/pipeline.json` com `shared/scripts/review_pipeline.py validate` e obter esta etapa com o comando `stage` antes do preflight.
 - Ler `references/selection-policy.md` antes de formar candidatos ou escolher o escopo.
 - Usar `templates/discovery.md` como contrato do documento.
 - Usar `scripts/review_cycle.py` para calcular o ID, detectar ciclos pendentes e validar o documento.
@@ -78,10 +79,11 @@ Representar o bloco como uma funcionalidade coesa, com `scope_key`, raizes e lis
 2. Criar `review-<ID>` a partir de `main` com `git switch -c review-<ID> main`.
 3. Confirmar que o branch atual e exatamente `review-<ID>` e nunca `main`.
 4. Criar `reviews/<ID>/discovery.md` a partir do template e preencher todos os campos.
-5. Validar com `python <skill-dir>/scripts/review_cycle.py validate --repo <raiz> --document reviews/<ID>/discovery.md`.
-6. Corrigir qualquer falha; nao usar flags para ignorar validacao.
-7. Adicionar somente o discovery, criar o commit `Initialize review <ID>` e publicar com `git push -u origin review-<ID>`.
-8. Confirmar que o branch local rastreia o remoto e que o worktree voltou a ficar limpo.
+5. Fixar no discovery `pipeline_schema_version` e `pipeline_version` obtidos do registro validado.
+6. Validar com `python <skill-dir>/scripts/review_cycle.py validate --repo <raiz> --document reviews/<ID>/discovery.md --registry <pipeline-dir>/shared/pipeline.json`.
+7. Corrigir qualquer falha; nao usar flags para ignorar validacao.
+8. Adicionar somente o discovery, criar o commit `Initialize review <ID>` e publicar com `git push -u origin review-<ID>`.
+9. Confirmar que o branch local rastreia o remoto e que o worktree voltou a ficar limpo.
 
 O commit e o push iniciais fazem parte desta skill e reservam o ciclo globalmente. Nao criar pull request nesta etapa.
 
@@ -101,4 +103,4 @@ Se o push falhar por autenticacao ou rede, preservar o branch e o commit locais.
 
 ## Entrega
 
-Reportar ID, branch publicado, baseline, funcionalidade escolhida, quantidade de arquivos, justificativa resumida e caminho do discovery. Indicar `review-pipeline-2-rules-java-code` como proxima etapa; ela registra `not-applicable` quando o escopo nao contem Java.
+Reportar ID, branch publicado, baseline, versao do pipeline, funcionalidade escolhida, quantidade de arquivos, justificativa resumida e caminho do discovery. Consultar `review_pipeline.py next` para indicar a proxima etapa implementada; nao codificar o nome da sucessora na skill.

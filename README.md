@@ -69,6 +69,7 @@ codex/
         templates/
         SKILL.md
       shared/
+        pipeline.json
         references/
         scripts/
         templates/
@@ -154,7 +155,9 @@ As etapas disponiveis sao:
 - `review-pipeline-2-rules-java-code`: revisa exclusivamente os arquivos Java do escopo contra regras vigentes, corrige violacoes locais de baixo risco e registra trabalho complexo em `reviews/YYYYMMDD_XXX/tasks.md`.
 - `review-pipeline-3-rules-java-spring-boot`: revisa projetos Spring Boot intersectados pelo escopo quanto a estrutura Maven, configuracao, arquitetura de packages e camadas, transacoes, persistencia, REST, testes e i18n; correcoes complexas viram tarefas `RS` imutaveis.
 
-O diretorio `shared/` define o contrato append-only e o validador de `tasks.md` usado por todas as etapas. As proximas skills serao adicionadas progressivamente, mantendo o mesmo baseline e escopo registrados no discovery.
+O diretorio `shared/` define o contrato append-only e o validador de `tasks.md` usado por todas as etapas. O arquivo `shared/pipeline.json` e a fonte unica da ordem, predecessores, relatorios, aplicabilidade e prefixos; cada discovery fixa a versao do pipeline usada no ciclo. As proximas skills serao adicionadas progressivamente, mantendo o mesmo baseline e escopo registrados no discovery.
+
+A versao do pipeline usa SemVer: `patch` para ajustes compativeis, `minor` para inclusao de etapa ao final e `major` para mudanca incompativel de schema, ordem ou contrato. Um ciclo com versao divergente deve parar e exigir decisao explicita; nao migra silenciosamente durante a revisao.
 
 ### `docs/`
 
