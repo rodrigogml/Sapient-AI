@@ -49,6 +49,8 @@ Use `review-pipeline-1-starting-discovery` quando o usuário quiser iniciar uma 
 
 Use `review-pipeline-2-rules-java-code` quando existir uma revisão ativa e o usuário quiser verificar os arquivos Java do escopo contra regras de escrita, nomenclatura, estrutura, Javadoc, modelos, utility classes e testes. Não use as regras Java para arquivos de outras linguagens nem para executar as refatorações complexas encontradas.
 
+Use `review-pipeline-3-rules-java-spring-boot` depois da etapa de regras Java quando a revisão ativa intersectar um projeto Spring Boot e precisar validar estrutura Maven, configurações, packages, dependências entre camadas, transações, persistência, REST, testes e i18n. Registre a etapa como não aplicável quando não houver evidência de Spring Boot; não execute refatorações arquiteturais nem exponha valores de configuração.
+
 Use `dev-pipeline-1-discovery-briefing` quando o usuário quiser iniciar um projeto do zero, organizar sua documentação inicial ou alinhar o contexto antes de especificar features.
 
 Use `dev-pipeline-3-specification-specify` quando o usuário quiser descrever e começar o desenvolvimento de uma nova feature que ainda precisa de especificação funcional.

@@ -62,6 +62,12 @@ codex/
         scripts/
         templates/
         SKILL.md
+      review-pipeline-3-rules-java-spring-boot/
+        agents/
+        references/
+        scripts/
+        templates/
+        SKILL.md
       shared/
         references/
         scripts/
@@ -137,14 +143,16 @@ O conjunto `codex/skills/review-pipeline/` conduz revisoes progressivas desde a 
 ```mermaid
 flowchart TD
     A["1. Starting Discovery"] --> B["2. Rules Java Code"]
-    B --> C["Proximas etapas de revisao"]
-    C --> D["Correcao e validacao final"]
+    B --> C["3. Rules Java Spring Boot"]
+    C --> D["Proximas etapas de revisao"]
+    D --> E["Correcao e validacao final"]
 ```
 
-A etapa disponivel e:
+As etapas disponiveis sao:
 
 - `review-pipeline-1-starting-discovery`: sincroniza `main`, bloqueia quando existe outra revisao pendente, estuda o repositorio, escolhe uma funcionalidade coesa, cria `reviews/YYYYMMDD_XXX/discovery.md` e publica `review-YYYYMMDD_XXX`.
 - `review-pipeline-2-rules-java-code`: revisa exclusivamente os arquivos Java do escopo contra regras vigentes, corrige violacoes locais de baixo risco e registra trabalho complexo em `reviews/YYYYMMDD_XXX/tasks.md`.
+- `review-pipeline-3-rules-java-spring-boot`: revisa projetos Spring Boot intersectados pelo escopo quanto a estrutura Maven, configuracao, arquitetura de packages e camadas, transacoes, persistencia, REST, testes e i18n; correcoes complexas viram tarefas `RS` imutaveis.
 
 O diretorio `shared/` define o contrato append-only e o validador de `tasks.md` usado por todas as etapas. As proximas skills serao adicionadas progressivamente, mantendo o mesmo baseline e escopo registrados no discovery.
 

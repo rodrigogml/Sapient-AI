@@ -101,7 +101,7 @@ Never edit an existing stage block. Recommendations are candidates only; the fut
 
 ## Output
 
-Report the review ID, Java files checked, compliant/fixed/tasked/not-applicable/blocked counts, direct fixes, RJ task IDs, validations, commit, and push result. Point to `rules-java-code.md` and `tasks.md`.
+Report the review ID, Java files checked, compliant/fixed/tasked/not-applicable/blocked counts, direct fixes, RJ task IDs, validations, commit, and push result. Point to `rules-java-code.md` and `tasks.md`. Indicate `review-pipeline-3-rules-java-spring-boot` as the next stage; it records `not-applicable` when the scope does not intersect a Spring Boot project.
 
 ## Guards
 
