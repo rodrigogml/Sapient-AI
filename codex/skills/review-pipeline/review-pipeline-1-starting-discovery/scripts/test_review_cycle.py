@@ -13,6 +13,7 @@ from pathlib import Path
 
 MODULE_PATH = Path(__file__).with_name("review_cycle.py")
 REGISTRY = MODULE_PATH.parents[2] / "shared" / "pipeline.json"
+PIPELINE_VERSION = json.loads(REGISTRY.read_text(encoding="utf-8"))["pipeline_version"]
 SPEC = importlib.util.spec_from_file_location("review_cycle", MODULE_PATH)
 assert SPEC and SPEC.loader
 review_cycle = importlib.util.module_from_spec(SPEC)
@@ -123,7 +124,7 @@ class ReviewCycleTest(unittest.TestCase):
             "review_branch": branch,
             "status": "active",
             "pipeline_schema_version": 1,
-            "pipeline_version": "1.0.0",
+            "pipeline_version": PIPELINE_VERSION,
             "current_stage": "review-pipeline-1-starting-discovery",
             "stage_status": "completed",
             "started_at": "2026-07-17T10:00:00-03:00",
@@ -166,7 +167,7 @@ class ReviewCycleTest(unittest.TestCase):
                     f'review_branch: "review-{review_id}"',
                     'status: "active"',
                     "pipeline_schema_version: 1",
-                    'pipeline_version: "1.0.0"',
+                    f'pipeline_version: "{PIPELINE_VERSION}"',
                     'current_stage: "review-pipeline-1-starting-discovery"',
                     'stage_status: "completed"',
                     'started_at: "2026-07-17T10:00:00-03:00"',

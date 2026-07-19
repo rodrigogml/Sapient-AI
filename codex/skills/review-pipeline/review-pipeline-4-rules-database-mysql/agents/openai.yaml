@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review Pipeline - 4. Rules Database MySQL"
+  short_description: "Review MySQL schema and migration rules"
+  default_prompt: "Use $review-pipeline-4-rules-database-mysql to review the active MySQL database scope and defer unsafe changes."

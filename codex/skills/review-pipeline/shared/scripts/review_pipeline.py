@@ -15,7 +15,7 @@ STAGE_ID_RE = re.compile(r"^review-pipeline-[1-9][0-9]*-[a-z0-9]+(?:-[a-z0-9]+)*
 VERSION_RE = re.compile(r"^[1-9][0-9]*\.[0-9]+\.[0-9]+$")
 PREFIX_RE = re.compile(r"^[A-Z]{2,6}$")
 ALLOWED_LIFECYCLES = {"implemented", "planned", "retired"}
-ALLOWED_APPLICABILITY = {"always", "file-extension", "spring-boot-project"}
+ALLOWED_APPLICABILITY = {"always", "file-extension", "spring-boot-project", "mysql-database-scope"}
 REGISTRY_FIELDS = {
     "schema_version", "pipeline_id", "pipeline_version", "review_directory",
     "review_id_pattern", "branch_pattern", "single_active_review", "stages",
@@ -70,6 +70,17 @@ def validate_applicability(stage_id: str, applicability: Any) -> None:
         evidence = applicability.get("evidence")
         if not isinstance(evidence, list) or not evidence or not all(isinstance(value, str) and value for value in evidence):
             raise PipelineRegistryError(f"{stage_id}: spring-boot-project requires evidence markers.")
+    if mode == "mysql-database-scope":
+        if set(applicability) != {"mode", "extensions", "evidence", "description"}:
+            raise PipelineRegistryError(f"{stage_id}: mysql-database-scope has unexpected fields.")
+        extensions = applicability.get("extensions")
+        evidence = applicability.get("evidence")
+        if not isinstance(extensions, list) or not extensions or not all(
+            isinstance(value, str) and re.fullmatch(r"\.[a-z0-9]+", value) for value in extensions
+        ):
+            raise PipelineRegistryError(f"{stage_id}: mysql-database-scope requires normalized extensions.")
+        if not isinstance(evidence, list) or not evidence or not all(isinstance(value, str) and value for value in evidence):
+            raise PipelineRegistryError(f"{stage_id}: mysql-database-scope requires evidence markers.")
     if mode == "always" and set(applicability) != {"mode", "description"}:
         raise PipelineRegistryError(f"{stage_id}: always applicability has unexpected fields.")
 

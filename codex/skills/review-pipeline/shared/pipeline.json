@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "pipeline_id": "review-pipeline",
-  "pipeline_version": "1.0.0",
+  "pipeline_version": "1.1.0",
   "review_directory": "reviews",
   "review_id_pattern": "^[0-9]{8}_[0-9]{3}$",
   "branch_pattern": "^review-[0-9]{8}_[0-9]{3}$",
@@ -55,6 +55,24 @@
         "mode": "spring-boot-project",
         "evidence": ["spring-boot-maven-plugin", "org.springframework.boot", "@SpringBootApplication"],
         "description": "Revisa projetos Spring Boot intersectados pelo escopo; registra not-applicable sem evidência Spring Boot."
+      }
+    },
+    {
+      "order": 4,
+      "id": "review-pipeline-4-rules-database-mysql",
+      "lifecycle": "implemented",
+      "predecessor": "review-pipeline-3-rules-java-spring-boot",
+      "mandatory_checkpoint": true,
+      "skill_directory": "review-pipeline-4-rules-database-mysql",
+      "report": "rules-database-mysql.md",
+      "report_template": "review-pipeline-4-rules-database-mysql/templates/rules-database-mysql.md",
+      "contributes_tasks": true,
+      "task_prefix": "RD",
+      "applicability": {
+        "mode": "mysql-database-scope",
+        "extensions": [".sql", ".java", ".properties", ".md"],
+        "evidence": ["MySQL", "ENGINE=InnoDB", "src/main/resources/db", "jakarta.persistence", "javax.persistence"],
+        "description": "Revisa impactos MySQL no escopo; registra not-applicable sem evidência de banco MySQL."
       }
     }
   ]
