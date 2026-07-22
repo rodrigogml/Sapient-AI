@@ -25,7 +25,7 @@ Não use para bugfix, refactor interno, tarefa técnica pontual ou ajuste pequen
 
 ## Output Contract
 
-O resultado principal é `docs/specs/{feature-short-name}/spec.md`, criado com user stories priorizadas, acceptance scenarios, edge cases, functional requirements, key entities quando aplicável e success criteria mensuráveis.
+O resultado principal é `docs/specs/{feature-short-name}/spec.md`, criado com cobertura funcional por interface, user stories priorizadas, acceptance scenarios, edge cases, functional requirements, key entities quando aplicável e success criteria mensuráveis.
 
 A spec deve ser compreensível para stakeholders não técnicos, não deve conter detalhes de implementação e deve marcar no máximo 3 ambiguidades críticas com `[NEEDS CLARIFICATION: pergunta específica]`.
 
@@ -43,7 +43,8 @@ A spec deve ser compreensível para stakeholders não técnicos, não deve conte
 
 1. `Dev Pipeline - 4. Specification - Clarify` — resolver ambiguidades da spec, se houver `[NEEDS CLARIFICATION]`.
 2. `Dev Pipeline - 5. Planning - Plan` — gerar plano técnico de implementação.
-3. `Dev Pipeline - 6. Planning - Checklist` — validar qualidade dos requisitos antes de implementar.
+3. `Dev Pipeline - 6. Planning - Interface Design` — detalhar superfícies humanas afetadas após o plano.
+4. `Dev Pipeline - 7. Planning - Checklist` — validar qualidade dos requisitos antes de implementar.
 
 
 ## ETAPA 0: TRIAGEM (OBRIGATÓRIA ANTES DE PROSSEGUIR)
@@ -107,6 +108,7 @@ Extraia do pedido:
 - **Ações**: o que a feature permite fazer.
 - **Dados**: que entidades/informações estão envolvidas.
 - **Restrições**: limites, regras, condições.
+- **Interfaces**: em quais superfícies humanas a feature existe e qual cobertura funcional é esperada.
 
 ### 1.2 Ler Contexto do Projeto
 
@@ -143,6 +145,7 @@ Criar `docs/specs/{feature-short-name}/`, ou caminho sugerido pelo usuário.
 Ler o template em `templates/feature-spec.md` (subdiretório `templates/` desta skill) e preencher com conteúdo concreto derivado da descrição. Estrutura:
 
 - **User Scenarios & Testing** — stories priorizadas (P1..Pn) + edge cases.
+- **Interface Coverage** — superfícies humanas afetadas e cobertura funcional, sem tecnologia.
 - **Requirements** — functional requirements e key entities.
 - **Success Criteria** — measurable outcomes, technology-agnostic.
 
@@ -171,7 +174,10 @@ Para ver exemplos de spec bem escrita vs mal escrita:
   - Autenticação: session-based ou OAuth2 para web apps.
 - Para ambiguidades críticas, marcar com `[NEEDS CLARIFICATION: pergunta específica]`.
 - **MÁXIMO 3 marcadores `[NEEDS CLARIFICATION]`** no total.
-- Prioridade de clarificação: escopo > segurança > UX > detalhes técnicos.
+- Prioridade de clarificação: escopo e cobertura de interfaces > segurança > UX > detalhes técnicos.
+- Tratar a escolha entre web, desktop, mobile, Android, iOS, CLI ou TUI como decisão de escopo; nunca aplicar default silencioso.
+- Declarar `FULL`, `PARTIAL`, `DEFERRED` ou `N/A` por superfície conhecida, sem presumir paridade.
+- Descrever comportamento observável, não tela, framework, componente ou linguagem de implementação.
 
 **Decisões de Infraestrutura Auditáveis (obrigatório para features com runtime de longo prazo):**
 
@@ -217,6 +223,8 @@ Valide a spec contra estes critérios:
 
 - [ ] Nenhum detalhe de implementação (linguagens, frameworks, APIs).
 - [ ] Focado no valor para o usuário e necessidades do negócio.
+- [ ] Toda superfície humana afetada possui cobertura funcional explícita.
+- [ ] Nenhuma tecnologia, framework ou linguagem foi introduzida em Interface Coverage.
 - [ ] Escrito para stakeholders não técnicos.
 - [ ] Todas as seções obrigatórias preenchidas.
 - [ ] Requisitos são testáveis e não ambíguos.
@@ -287,6 +295,7 @@ Salvar em `docs/specs/{feature-short-name}/spec.md`.
 
 1. `Dev Pipeline - 4. Specification - Clarify` — Refinar ambiguidades na spec, se houver NEEDS CLARIFICATION
 2. `Dev Pipeline - 5. Planning - Plan` — Gerar plano técnico de implementação
+3. `Dev Pipeline - 6. Planning - Interface Design` — Especificar telas, comandos e estados após o plano
 ```
 
 ## DIRETRIZES RÁPIDAS
@@ -307,7 +316,7 @@ Sem linguagens, frameworks, APIs, estrutura de código, nomes de bibliotecas ou 
 
 Correto: "Usuário completa checkout em <3 minutos", "95% das buscas retornam <1s", "Sistema suporta 10k usuários concorrentes". Errado: "API responde <200ms" (técnico), "Database aguenta 1000 TPS" (implementação), "Componentes React renderizam rápido" (framework).
 
-### Máximo 3 `[NEEDS CLARIFICATION]`: priorizar escopo > segurança > UX > tech
+### Máximo 3 `[NEEDS CLARIFICATION]`: priorizar escopo e cobertura de interfaces > segurança > UX > tech
 
 Mais de 3 marcadores indica que a spec deveria voltar ao usuário antes de escrever. Priorize o que impacta corretude e use defaults informados para o resto.
 
@@ -317,7 +326,7 @@ Se implementar apenas P1 não gera MVP viável, as stories estão acopladas dema
 
 ### Não deixar seções vazias com "N/A"
 
-Se a feature não envolve entidades de dados, remover a seção "Key Entities" inteira; não deixar header com "N/A" abaixo. Seções vazias são ruído para `Dev Pipeline - 5. Planning - Plan` e `Dev Pipeline - 7. Implementation - Create Tasks` downstream.
+Se a feature não envolve entidades de dados, remover a seção "Key Entities" inteira; não deixar header com "N/A" abaixo. Seções vazias são ruído para `Dev Pipeline - 5. Planning - Plan` e `Dev Pipeline - 8. Implementation - Create Tasks` downstream.
 
 ### Defaults razoáveis em vez de `[NEEDS CLARIFICATION]` para tudo
 

@@ -22,7 +22,15 @@
 
 **Stakeholders de decisão**: [Quem decide prioridades, aprova entregas]
 
-## 3. Escopo
+## 3. Interfaces e Canais
+
+| Interface/Canal | Usuários | Dispositivos/Plataformas | Cobertura | Conectividade | Paridade Esperada |
+|-----------------|----------|--------------------------|-----------|---------------|-------------------|
+| [CLI, TUI, Desktop, Web, Mobile Web, Android, iOS ou outro] | [papéis] | [desktop, tablet, telefone, SO ou navegador] | [MVP/Pós-MVP/Fora de escopo] | [online/offline/intermitente] | [igual, parcial ou independente] |
+
+**Restrições tecnológicas já obrigatórias**: [somente tecnologias impostas; decisões novas ficam para o planejamento]
+
+## 4. Escopo
 
 ### MVP (Essencial)
 
@@ -39,14 +47,14 @@
 
 - [O que explicitamente NÃO faz parte do projeto]
 
-## 4. Prioridades e Trade-offs
+## 5. Prioridades e Trade-offs
 
 **Ordem de prioridade**: [ex: Qualidade > UX > Velocidade > Escopo]
 
 **Decisões explícitas**:
 - [Trade-off aceito, ex: "Aceitar escopo menor para manter qualidade"]
 
-## 5. Restrições
+## 6. Restrições
 
 | Restrição | Valor | Notas |
 |-----------|-------|-------|
@@ -55,17 +63,17 @@
 | Budget | [valor ou "não definido"] | [contexto] |
 | Técnica | [restrições obrigatórias] | [contexto] |
 
-## 6. Stack Técnica
+## 7. Stack Técnica
 
 | Camada | Tecnologia | Justificativa |
 |--------|-----------|---------------|
 | Backend | [tech] | [por quê] |
-| Frontend | [tech] | [por quê] |
+| Interface/Canal [nome] | [tecnologia existente ou obrigatória] | [restrição ou contexto] |
 | Banco de dados | [tech] | [por quê] |
 | Infraestrutura | [tech] | [por quê] |
 | Integrações | [tech] | [por quê] |
 
-## 7. Qualidade e Padrões
+## 8. Qualidade e Padrões
 
 **Padrões adotados**:
 - [Padrão 1 e o que significa para o projeto]
@@ -73,7 +81,7 @@
 
 **Compliance**: [LGPD, GDPR, PCI-DSS, ou "nenhum específico"]
 
-## 8. Visão de Futuro
+## 9. Visão de Futuro
 
 **6 meses**: [Onde o projeto deve estar]
 

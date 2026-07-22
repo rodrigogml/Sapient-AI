@@ -10,6 +10,12 @@ Este exemplo ilustra uma spec bem escrita: foco em QUE/POR QUE, sem detalhes de 
 **Created**: 2026-03-15
 **Status**: Draft
 
+## Interface Coverage
+
+| Surface | Type | Actors | Coverage | Functional Behavior | Excluded or Deferred Behavior |
+|---------|------|--------|----------|---------------------|-------------------------------|
+| Customer Web | WEB | Account holder | FULL | Request and complete password reset | Native mobile apps are outside this feature |
+
 ## User Scenarios & Testing
 
 ### User Story 1 - Request reset link (Priority: P1)
@@ -83,4 +89,5 @@ Usuário recebe o email, clica no link e define nova senha. Após sucesso, todas
 2. **Success criteria mensuráveis e technology-agnostic**: "5 minutos", "2 minutos p95", "80% de redução"; nenhuma menção a framework ou banco.
 3. **Edge cases pensados**: indisponibilidade de serviço externo, concorrência, deletion race.
 4. **Rate limiting e segurança mencionados no QUE, não no COMO**: diz "aplicar rate limiting", não "Redis com sliding window".
-5. **Sem detalhes de implementação**: não menciona "bcrypt", "JWT", "Redis"; isso vai para `Dev Pipeline - 5. Planning - Plan`.
+5. **Cobertura de interface explícita e funcional**: informa onde a jornada existe sem escolher framework, rota ou componente.
+6. **Sem detalhes de implementação**: não menciona "bcrypt", "JWT", "Redis"; isso vai para `Dev Pipeline - 5. Planning - Plan`.

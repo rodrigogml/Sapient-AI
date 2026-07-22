@@ -57,12 +57,24 @@ Use `review-pipeline-5-rules-documentation` depois da etapa MySQL para auditar a
 
 Use `dev-pipeline-1-discovery-briefing` quando o usuário quiser iniciar um projeto do zero, organizar sua documentação inicial ou alinhar o contexto antes de especificar features.
 
+Use `dev-pipeline-2-discovery-constitution` quando um briefing já existir e o usuário quiser formalizar princípios de governança, arquitetura, qualidade, acessibilidade ou processo.
+
 Use `dev-pipeline-3-specification-specify` quando o usuário quiser descrever e começar o desenvolvimento de uma nova feature que ainda precisa de especificação funcional.
 
 Use `dev-pipeline-4-specification-clarify` quando o usuário quiser alterar, melhorar ou refinar uma feature já existente a partir de uma spec atual.
 
-Use `dev-pipeline-7-implementation-create-tasks` quando uma alteração ou melhoria já estiver clara e precisar virar backlog executável.
+Use `dev-pipeline-5-planning-plan` quando uma spec clara precisar de arquitetura, decisões técnicas, catálogo tecnológico das superfícies, modelo de dados, contratos e cenários de validação.
 
-Use `dev-pipeline-9-implementation-execute-task` quando a alteração ou melhoria já estiver representada em uma tarefa existente do backlog.
+Use `dev-pipeline-6-planning-interface-design` depois do plano quando a feature criar, alterar ou remover web, mobile, desktop, Android, iOS, CLI, TUI ou outra superfície humana e precisar de especificação detalhada de telas, comandos, estados, responsividade, acessibilidade e integrações.
 
-Use `dev-pipeline-11-implementation-bugfix` quando o usuário relatar problema, erro, falha, bug ou mau funcionamento do sistema.
+Use `dev-pipeline-7-planning-checklist` quando spec, plan e interface spec aplicável precisarem de um quality gate de requisitos por domínio antes do backlog.
+
+Use `dev-pipeline-8-implementation-create-tasks` quando uma alteração ou melhoria já estiver clara e precisar virar backlog executável.
+
+Use `dev-pipeline-9-implementation-analyze` quando spec, plan, interface spec e tasks precisarem de análise read-only de consistência, cobertura e drift antes da execução.
+
+Use `dev-pipeline-10-implementation-execute-task` quando a alteração ou melhoria já estiver representada em uma tarefa existente do backlog.
+
+Use `dev-pipeline-11-implementation-review-task` quando o usuário pedir status, progresso, bloqueios, evidências ou recomendação de próximas tarefas do backlog.
+
+Use `dev-pipeline-12-implementation-bugfix` quando o usuário relatar problema, erro, falha, bug ou mau funcionamento do sistema.

@@ -18,6 +18,15 @@
 **Constraints**: [ex: <200ms p95, <100MB memory ou NEEDS CLARIFICATION]
 **Scale/Scope**: [ex: 10k users, 1M LOC ou NEEDS CLARIFICATION]
 
+## Interaction Surface Architecture
+
+**Surface Catalog**: [link para docs/architecture/interaction-surfaces.md ou N/A — sem superfície humana]
+**Interface Design Applicability**: [REQUIRED ou N/A — motivo]
+
+| Surface ID | Feature Coverage | Technology Decision | Module/Repository | Notes |
+|------------|------------------|---------------------|-------------------|-------|
+| SURF-WEB-ADMIN | FULL/PARTIAL/DEFERRED/N/A | [language, framework and runtime] | [real path] | [design system or constraints] |
+
 ## Constitution Check
 
 *GATE: Deve passar antes do Phase 0. Rechecar após Phase 1.*
@@ -37,7 +46,8 @@ docs/specs/[feature]/
 ├── research.md      # Phase 0 output
 ├── data-model.md    # Phase 1 output
 ├── quickstart.md    # Phase 1 output
-└── contracts/       # Phase 1 output
+├── contracts/       # Phase 1 output
+└── interface-spec.md # Stage 6 output when applicable
 ```
 
 ### Source Code (repository root)

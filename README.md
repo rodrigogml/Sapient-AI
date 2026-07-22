@@ -113,29 +113,47 @@ flowchart TD
     B --> C["3. Specification - Specify"]
     C --> D["4. Specification - Clarify"]
     D --> E["5. Planning - Plan"]
-    E --> F["6. Planning - Checklist"]
-    F --> G["7. Implementation - Create Tasks"]
-    G --> H["8. Implementation - Analyze"]
-    H --> I["9. Implementation - Execute Task"]
-    I --> J["10. Implementation - Review Task"]
-    I --> K["11. Implementation - Bugfix"]
-    K --> D
-    K --> H
+    E --> F["6. Planning - Interface Design (conditional)"]
+    F --> G["7. Planning - Checklist"]
+    G --> H["8. Implementation - Create Tasks"]
+    H --> I["9. Implementation - Analyze"]
+    I --> J["10. Implementation - Execute Task"]
+    J --> K["11. Implementation - Review Task"]
+    J --> L["12. Implementation - Bugfix"]
+    L --> D
+    L --> F
+    L --> I
 ```
 
 Resumo das etapas:
 
-- `1-discovery-briefing`: captura visao, usuarios, escopo, restricoes, contexto tecnico, qualidade e evolucao esperada.
+- `1-discovery-briefing`: captura visao, usuarios, interfaces/canais, escopo, restricoes, contexto tecnico, qualidade e evolucao esperada.
 - `2-discovery-constitution`: transforma o contexto em principios de governanca, qualidade, arquitetura e processo.
 - `3-specification-specify`: cria uma spec funcional focada no que a feature deve entregar e por que ela existe.
 - `4-specification-clarify`: resolve ambiguidades de uma spec existente e integra as respostas no proprio documento.
-- `5-planning-plan`: define o como tecnico, incluindo arquitetura, pesquisa, modelo de dados, contratos e quickstart.
-- `6-planning-checklist`: valida a qualidade dos requisitos escritos, sem testar implementacao.
-- `7-implementation-create-tasks`: converte spec, plano e gaps de checklist em um backlog executavel.
-- `8-implementation-analyze`: cruza artefatos em modo read-only para detectar drift, gaps, duplicidades e violacoes de governanca.
-- `9-implementation-execute-task`: executa uma tarefa do backlog ponta a ponta, valida e sincroniza o `tasks.md`.
-- `10-implementation-review-task`: revisa progresso, bloqueios, inconsistencias e proximas tarefas recomendadas.
-- `11-implementation-bugfix`: investiga e corrige bugs rastreando o fluxo completo antes de aplicar patches.
+- `5-planning-plan`: define o como tecnico, incluindo arquitetura, catalogo tecnologico das superficies humanas, pesquisa, modelo de dados, contratos e quickstart.
+- `6-planning-interface-design`: quando aplicavel, detalha telas, comandos, estados, responsividade/adaptacao, acessibilidade, integracoes e rastreabilidade antes do backlog.
+- `7-planning-checklist`: valida a qualidade dos requisitos e do contrato de interface escritos, sem testar implementacao.
+- `8-implementation-create-tasks`: converte spec, plano, interface spec e gaps de checklist em um backlog executavel.
+- `9-implementation-analyze`: cruza spec, plan, interface spec, contracts e tasks em modo read-only para detectar drift, gaps, duplicidades e violacoes de governanca.
+- `10-implementation-execute-task`: executa uma tarefa do backlog ponta a ponta, valida e sincroniza o `tasks.md`.
+- `11-implementation-review-task`: revisa progresso, bloqueios, inconsistencias e proximas tarefas recomendadas.
+- `12-implementation-bugfix`: investiga e corrige bugs rastreando o fluxo completo antes de aplicar patches.
+
+### Migracao da numeracao anterior
+
+A inclusao de Interface Design tornou a numeracao posterior incompativel. Nao ha aliases duplicados; atualize invocacoes e referencias conforme a tabela:
+
+| Etapa anterior | Etapa atual |
+|----------------|-------------|
+| `6-planning-checklist` | `7-planning-checklist` |
+| `7-implementation-create-tasks` | `8-implementation-create-tasks` |
+| `8-implementation-analyze` | `9-implementation-analyze` |
+| `9-implementation-execute-task` | `10-implementation-execute-task` |
+| `10-implementation-review-task` | `11-implementation-review-task` |
+| `11-implementation-bugfix` | `12-implementation-bugfix` |
+
+O discovery registra quais canais humanos o produto necessita. `5-planning-plan` consolida tecnologias e linguagens em `docs/architecture/interaction-surfaces.md`; a etapa 6 cria `docs/specs/{feature}/interface-spec.md` apenas para features que afetam uma superficie humana.
 
 Para mudancas pequenas, o pipeline nao precisa ser aplicado integralmente. A triagem da propria etapa `3-specification-specify` deve indicar quando executar direto, usar bugfix, criar ADR ou seguir o fluxo SDD completo.
 

@@ -41,8 +41,9 @@ A skill deve adicionar ou atualizar a seção `## Clarifications`, registrar cad
 ## Próximos Passos
 
 1. `Dev Pipeline - 5. Planning - Plan` — gerar plano técnico quando a spec estiver clara.
-2. `Dev Pipeline - 6. Planning - Checklist` — gerar quality gate de requisitos após planejamento.
-3. `Dev Pipeline - 4. Specification - Clarify` novamente — apenas se ambiguidades de alto impacto persistirem.
+2. `Dev Pipeline - 6. Planning - Interface Design` — detalhar superfícies humanas após o plano.
+3. `Dev Pipeline - 7. Planning - Checklist` — gerar quality gate de requisitos após planejamento e interface design.
+4. `Dev Pipeline - 4. Specification - Clarify` novamente — apenas se ambiguidades de alto impacto persistirem.
 
 
 ## ETAPA 1: LOCALIZAR SPEC
@@ -87,8 +88,12 @@ Para cada categoria abaixo, marcar status: **Clear** / **Partial** / **Missing**
 
 **Interação e Fluxo UX:**
 
+- Superfícies humanas afetadas e cobertura `FULL`, `PARTIAL`, `DEFERRED` ou `N/A`.
+- Diferenças intencionais de capacidade ou paridade entre web, desktop, mobile, Android, iOS, CLI e TUI.
+- Tela/comando novo, modificado ou removido, sem antecipar detalhes técnicos.
 - Jornadas críticas do usuário.
-- Estados de erro/vazio/loading.
+- Estados de erro, vazio, loading, processamento, offline, acesso negado e sucesso.
+- Permissões, ações destrutivas, responsividade/adaptação e métodos de entrada.
 - Notas de acessibilidade ou localização.
 
 **Qualidade Não Funcional:**
@@ -166,10 +171,10 @@ Gerar fila priorizada de **máximo 5 perguntas**. Critérios:
 **Ordem de prioridade (alta -> baixa):**
 
 1. **Decisões de Infraestrutura Auditáveis** — scheduling, key rotation, refresh policy, mutex multi-pod, idempotência.
-2. **Escopo funcional** — fora-de-escopo declarado, papéis distintos.
+2. **Escopo funcional e cobertura de interfaces** — fora-de-escopo, papéis, superfícies e paridade.
 3. **Domínio e Modelo de Dados** — entidades, identidade, lifecycle.
 4. **Qualidade não funcional** — performance, segurança, compliance.
-5. **UX e interação** — jornadas críticas, edge cases.
+5. **UX e interação** — jornadas críticas, estados, responsividade e edge cases.
 6. **Constraints técnicas** — linguagem, storage, hosting.
 
 Aplicar essa ordem dentro do top-5 final.
@@ -256,6 +261,7 @@ Atualizar a spec imediatamente:
 |---------------------|------------|
 | Ambiguidade funcional | Functional Requirements |
 | Distinção de ator/interação | User Stories ou Actors |
+| Cobertura de superfície humana | Interface Coverage |
 | Shape de dados/entidades | Key Entities |
 | Constraint não funcional | Success Criteria ou nova seção NFR |
 | Edge case/fluxo negativo | Edge Cases |
@@ -271,7 +277,7 @@ Atualizar a spec imediatamente:
 - Total de perguntas feitas <= 5.
 - Seções atualizadas não contêm placeholders que a resposta deveria resolver.
 - Nenhuma afirmação contraditória anterior permanece.
-- Markdown válido; únicos headings novos permitidos: `## Clarifications`, `### Session YYYY-MM-DD`.
+- Markdown válido; headings novos permitidos: `## Clarifications`, `### Session YYYY-MM-DD` e `## Interface Coverage` somente quando a spec legada não possuir a seção e a resposta exigir cobertura de superfícies.
 - Consistência terminológica: mesmo termo canônico em todas as seções atualizadas.
 
 ## ETAPA 6: REPORTAR
@@ -290,6 +296,7 @@ Atualizar a spec imediatamente:
 | Categoria | Status |
 |-----------|--------|
 | Escopo Funcional | Clear / Resolved / Deferred / Outstanding |
+| Cobertura de Interfaces | Clear / Resolved / Deferred / Outstanding |
 | Modelo de Dados | Clear / Resolved / Deferred / Outstanding |
 | Fluxo UX | Clear / Resolved / Deferred / Outstanding |
 | Qualidade Não Funcional | Clear / Resolved / Deferred / Outstanding |
@@ -307,6 +314,7 @@ Atualizar a spec imediatamente:
 ### Próximo Passo
 
 - `Dev Pipeline - 5. Planning - Plan` — gerar plano técnico de implementação.
+- `Dev Pipeline - 6. Planning - Interface Design` — detalhar as superfícies humanas depois que o plano definir arquitetura e stack.
 - `Dev Pipeline - 4. Specification - Clarify` novamente — se Outstanding de alto impacto restarem.
 ```
 
@@ -343,4 +351,4 @@ Não tente "clarificar do nada" inferindo o que a spec poderia ser. A skill oper
 
 ### Não reordenar seções nem reescrever heading hierarchy
 
-As únicas adições estruturais permitidas são `## Clarifications` e `### Session YYYY-MM-DD`. Alterar outros headings contamina o diff e quebra ferramentas downstream.
+As adições estruturais permitidas são `## Clarifications`, `### Session YYYY-MM-DD` e, para spec legada cuja clarificação exija canais humanos, `## Interface Coverage`. Alterar outros headings contamina o diff e quebra ferramentas downstream.

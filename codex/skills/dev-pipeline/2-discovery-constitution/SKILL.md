@@ -122,6 +122,8 @@ Após gerar a constituição, verificar alinhamento com outros artefatos:
 
 - [ ] `AGENTS.md`: princípios refletidos nas instruções do projeto?
 - [ ] `docs/specs/{feature-short-name}/plan.md`: plans existentes referenciam princípios?
+- [ ] `docs/architecture/interaction-surfaces.md`: arquitetura dos canais respeita os princípios?
+- [ ] `docs/specs/{feature-short-name}/interface-spec.md`: interfaces existentes refletem os gates aplicáveis?
 - [ ] `docs/specs/{feature-short-name}/tasks.md`: tasks refletem quality gates da constituição?
 
 #### 4.2 Sync Impact Report
@@ -184,6 +186,9 @@ Os exemplos abaixo ilustram formato; adaptar ao domínio do projeto, não copiar
 - Component-First: UI construída de componentes reutilizáveis.
 - Accessibility: WCAG 2.1 AA como mínimo.
 - Progressive Enhancement: funcionalidade core funciona sem JS.
+- Cross-Channel Consistency: terminologia e regras de domínio são consistentes entre interfaces, sem exigir paridade funcional implícita.
+- Adaptive Interaction: cada superfície declara form factors, métodos de entrada e comportamento responsivo/adaptativo suportados.
+- Design System Authority: componentes e tokens vêm de uma fonte de verdade declarada; exceções precisam de justificativa.
 
 **Princípios de segurança/compliance:**
 

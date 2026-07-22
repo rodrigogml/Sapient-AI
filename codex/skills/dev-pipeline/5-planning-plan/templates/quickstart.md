@@ -25,3 +25,10 @@ Cenário que valida que o payload real do backend casa com o contrato declarado 
    - Enums (valores literais batem com o schema compartilhado?).
 4. Frontend consome o mesmo payload e parseia com schema sem erros.
 5. **Expected**: zero divergência entre payload real, contrato declarado e tipo no frontend.
+
+## Scenario 4: Human Interaction Roundtrip (obrigatório quando Interface Design for REQUIRED)
+
+1. Iniciar pela superfície e ação crítica declaradas na spec.
+2. Executar a operação real sem substituir o contrato por fixture ou mock.
+3. Observar o estado final, erro ou feedback esperado pelo usuário.
+4. **Expected**: comportamento funcional, payload real e estado observável permanecem coerentes.
