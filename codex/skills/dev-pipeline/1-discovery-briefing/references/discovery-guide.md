@@ -1,4 +1,4 @@
-# Discovery Guide: 7 Dimensões da Entrevista
+# Discovery Guide: 8 Dimensões da Entrevista
 
 Roteiro detalhado para a etapa de entrevista do `briefing`. Cada dimensão tem 1-2 perguntas. Perguntas são feitas **UMA POR VEZ**, aguardando resposta.
 
@@ -43,14 +43,36 @@ Quem são os USUÁRIOS do sistema? Liste os tipos de usuário (personas/papéis)
 Responda listando os papéis, ou descreva livremente.
 ```
 
-## DIMENSÃO 3: Escopo e Prioridades
+## DIMENSÃO 3: Interfaces e Canais
+
+**O que captura**: Por quais superfícies as pessoas usarão o sistema, em quais dispositivos e com qual cobertura inicial.
+
+**Pergunta 3.1 — Superfícies de Interação**:
+
+```markdown
+## Pergunta 3: Interfaces e Canais
+
+Por quais interfaces as pessoas usarão o sistema?
+
+Para cada canal relevante, informe o que souber:
+- **Canal**: CLI/TUI, desktop, web, web responsiva, Android, iOS ou outro
+- **Usuários**: quais papéis usam o canal
+- **Dispositivos/plataformas**: desktop, tablet, telefone, SO ou navegadores
+- **Cobertura**: MVP, pós-MVP ou fora de escopo
+- **Conectividade**: sempre online, offline ou intermitente
+- **Paridade**: mesma capacidade em todos os canais ou subconjuntos diferentes
+
+Não é necessário escolher framework ou linguagem agora. Registre apenas tecnologia já obrigatória como restrição.
+```
+
+## DIMENSÃO 4: Escopo e Prioridades
 
 **O que captura**: O que está dentro e fora do escopo, e o que é mais importante.
 
-**Pergunta 3.1 — Features Core vs Nice-to-Have**:
+**Pergunta 4.1 — Features Core vs Nice-to-Have**:
 
 ```markdown
-## Pergunta 3: Escopo e Prioridades
+## Pergunta 4: Escopo e Prioridades
 
 Quais são as funcionalidades ESSENCIAIS (sem elas o projeto não faz sentido) vs funcionalidades DESEJÁVEIS (agregam valor mas podem esperar)?
 
@@ -67,10 +89,10 @@ Quais são as funcionalidades ESSENCIAIS (sem elas o projeto não faz sentido) v
 Responda listando ou descrevendo livremente.
 ```
 
-**Pergunta 3.2 — Trade-offs** (se projeto não-trivial):
+**Pergunta 4.2 — Trade-offs** (se projeto não-trivial):
 
 ```markdown
-## Pergunta 4: Trade-offs
+## Pergunta 5: Trade-offs
 
 Quando precisar escolher, qual sua prioridade?
 
@@ -84,14 +106,14 @@ Quando precisar escolher, qual sua prioridade?
 Responda com a letra (ou ordene por prioridade, ex: "B > D > A > C").
 ```
 
-## DIMENSÃO 4: Restrições
+## DIMENSÃO 5: Restrições
 
 **O que captura**: Limites reais do projeto — tempo, equipe, orçamento, tech.
 
-**Pergunta 4.1 — Restrições do Projeto**:
+**Pergunta 5.1 — Restrições do Projeto**:
 
 ```markdown
-## Pergunta 5: Restrições
+## Pergunta 6: Restrições
 
 Quais restrições o projeto tem? Responda o que souber:
 
@@ -103,22 +125,22 @@ Quais restrições o projeto tem? Responda o que souber:
 Responda o que for relevante — pode pular itens que não se aplicam.
 ```
 
-## DIMENSÃO 5: Contexto Técnico
+## DIMENSÃO 6: Contexto Técnico
 
 **O que captura**: Stack, infraestrutura, integrações.
 
-**Pergunta 5.1 — Stack e Infraestrutura**:
+**Pergunta 6.1 — Stack e Infraestrutura**:
 
 Pular se já inferido de arquivos do projeto (go.mod, package.json, etc.).
 
 ```markdown
-## Pergunta 6: Stack Técnica
+## Pergunta 7: Stack Técnica
 
-Qual a stack técnica do projeto? Se ainda não decidiu, descreva preferências.
+Qual a stack técnica já existente ou obrigatória? Se ainda não decidiu, registre preferências sem fechar a arquitetura nesta etapa.
 
 **Categorias**:
 - **Backend**: (ex: Go, Node.js, Python, Java)
-- **Frontend**: (ex: React, Vue, mobile nativo, nenhum)
+- **Interfaces humanas**: tecnologias já existentes ou obrigatórias por canal; decisões novas ficam para o planejamento
 - **Banco de dados**: (ex: PostgreSQL, MongoDB, SQLite)
 - **Infraestrutura**: (ex: Docker, Kubernetes, serverless, VPS)
 - **Integrações externas**: (ex: Stripe, SendGrid, APIs de terceiros)
@@ -126,14 +148,14 @@ Qual a stack técnica do projeto? Se ainda não decidiu, descreva preferências.
 Responda o que souber. Se preferir que eu sugira, diga "sugira baseado no projeto".
 ```
 
-## DIMENSÃO 6: Qualidade e Padrões
+## DIMENSÃO 7: Qualidade e Padrões
 
 **O que captura**: Expectativas de qualidade, compliance, observabilidade.
 
-**Pergunta 6.1 — Padrões de Qualidade**:
+**Pergunta 7.1 — Padrões de Qualidade**:
 
 ```markdown
-## Pergunta 7: Qualidade e Padrões
+## Pergunta 8: Qualidade e Padrões
 
 Quais padrões de qualidade são importantes para o projeto?
 
@@ -149,14 +171,14 @@ Quais padrões de qualidade são importantes para o projeto?
 Selecione todas que se aplicam (ex: "A, B, F") ou descreva suas expectativas.
 ```
 
-## DIMENSÃO 7: Visão de Futuro
+## DIMENSÃO 8: Visão de Futuro
 
 **O que captura**: Direção de longo prazo, escalabilidade, evolução.
 
-**Pergunta 7.1 — Evolução**:
+**Pergunta 8.1 — Evolução**:
 
 ```markdown
-## Pergunta 8: Visão de Futuro
+## Pergunta 9: Visão de Futuro
 
 Como você vê o projeto daqui a 6-12 meses?
 

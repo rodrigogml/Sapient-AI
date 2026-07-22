@@ -1,6 +1,6 @@
 ---
 name: dev-pipeline-1-discovery-briefing
-description: Use when starting discovery for a new project, large feature, product initiative, or architecture effort before writing specifications, implementation plans, or tasks. This skill guides a structured briefing interview covering vision, users, scope, constraints, technical context, quality expectations, and future direction.
+description: Use when starting discovery for a new project, large feature, product initiative, or architecture effort before writing specifications, implementation plans, or tasks. This skill guides a structured briefing interview covering vision, users, interaction surfaces, scope, constraints, technical context, quality expectations, and future direction.
 metadata:
   short-description: Discovery briefing for the dev pipeline
 ---
@@ -106,16 +106,17 @@ Para cada dimensão da entrevista, verificar se a informação já existe no con
 
 #### 3.1 Dimensões de Discovery
 
-A entrevista cobre 7 dimensões, com 1-2 perguntas cada. O roteiro completo (texto de cada pergunta, exemplos, formatos, regras) está em `references/discovery-guide.md`. Consultar sob demanda em vez de memorizar.
+A entrevista cobre 8 dimensões, com 1-2 perguntas cada. O roteiro completo (texto de cada pergunta, exemplos, formatos, regras) está em `references/discovery-guide.md`. Consultar sob demanda em vez de memorizar.
 
 Dimensões:
 1. **Visão e Propósito** — elevator pitch
 2. **Usuários e Stakeholders** — atores e quem decide
-3. **Escopo e Prioridades** — MVP vs pós-MVP, trade-offs
-4. **Restrições** — prazo, equipe, budget, tech
-5. **Contexto Técnico** — stack, infra, integrações
-6. **Qualidade e Padrões** — testes, segurança, observabilidade, compliance
-7. **Visão de Futuro** — evolução em 6-12 meses
+3. **Interfaces e Canais** — superfícies humanas, dispositivos, cobertura e paridade
+4. **Escopo e Prioridades** — MVP vs pós-MVP, trade-offs
+5. **Restrições** — prazo, equipe, budget, tech
+6. **Contexto Técnico** — stack existente, infra, integrações e restrições obrigatórias
+7. **Qualidade e Padrões** — testes, segurança, observabilidade, compliance
+8. **Visão de Futuro** — evolução em 6-12 meses
 
 **Perguntas são feitas UMA POR VEZ**, aguardando resposta antes de avançar.
 
@@ -138,12 +139,13 @@ Após encerrar a entrevista, consolidar todas as respostas usando `references/br
 
 1. Visão e Propósito
 2. Usuários e Stakeholders
-3. Escopo (MVP / Pós-MVP / Fora de Escopo)
-4. Prioridades e Trade-offs
-5. Restrições (prazo, equipe, budget, técnica)
-6. Stack Técnica
-7. Qualidade e Padrões
-8. Visão de Futuro
+3. Interfaces e Canais
+4. Escopo (MVP / Pós-MVP / Fora de Escopo)
+5. Prioridades e Trade-offs
+6. Restrições (prazo, equipe, budget, técnica)
+7. Stack Técnica
+8. Qualidade e Padrões
+9. Visão de Futuro
 + Itens a Definir (pendências)
 
 #### 4.2 Regras de Síntese
@@ -198,7 +200,7 @@ Se já existe um briefing, preservar o arquivo atual e criar uma nova versão da
 ## Briefing Salvo
 
 **Arquivo**: docs/briefing/YYYYMMDD-briefing.md
-**Dimensões cobertas**: [N]/7
+**Dimensões cobertas**: [N]/8
 **Itens a definir**: [N]
 
 ### Próximos Passos (fluxo SDD recomendado)
@@ -207,4 +209,5 @@ Se já existe um briefing, preservar o arquivo atual e criar uma nova versão da
 2. `Dev Pipeline - 3. Specification - Specify` — Especificar features do MVP identificadas
 3. `Dev Pipeline - 4. Specification - Clarify` — Resolver ambiguidades nas specs geradas
 4. `Dev Pipeline - 5. Planning - Plan` — Gerar planos técnicos de implementação
+5. `Dev Pipeline - 6. Planning - Interface Design` — Detalhar interfaces humanas das features aplicáveis
 ```

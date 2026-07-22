@@ -101,8 +101,22 @@ Spec com 8 marcadores `[NEEDS CLARIFICATION]` espalhados: "qual provider de emai
 >
 > N/A
 
-**Por que está errado**: "N/A" é ruído no documento e confunde skills downstream (`Dev Pipeline - 5. Planning - Plan`, `Dev Pipeline - 7. Implementation - Create Tasks`).
+**Por que está errado**: "N/A" é ruído no documento e confunde skills downstream (`Dev Pipeline - 5. Planning - Plan`, `Dev Pipeline - 8. Implementation - Create Tasks`).
 
 ### Correto
 
 Remover a seção inteira. Se a feature não envolve entidades de dados, o header não precisa existir.
+
+---
+
+## Anti-padrão 7: Escolher canal por default silencioso
+
+### Errado
+
+> A feature será web porque esse é o default comum; mobile pode ser decidido durante a implementação.
+
+**Por que está errado**: web, desktop, Android, iOS, CLI e TUI são decisões de escopo observável. Um implementador não pode adivinhar quais usuários e jornadas cada canal precisa cobrir.
+
+### Correto
+
+Adicionar `Interface Coverage` com cada superfície conhecida classificada como `FULL`, `PARTIAL`, `DEFERRED` ou `N/A`, descrevendo comportamento incluído e excluído sem mencionar framework ou linguagem.
