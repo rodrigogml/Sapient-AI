@@ -55,6 +55,8 @@ Use `review-pipeline-4-rules-database-mysql` depois da etapa Spring Boot quando 
 
 Use `review-pipeline-5-rules-documentation` depois da etapa MySQL para auditar a localização, finalidade, formato GFM, atualidade, consistência e impacto da documentação relacionada ao escopo ativo. Registre a etapa como não aplicável apenas quando não houver documento, comportamento, contrato, integração ou decisão que exija documentação; não invente conteúdo nem faça alterações semânticas diretamente nesta etapa.
 
+Use `review-pipeline-6-quality-tests` depois da etapa de documentação para mapear comportamentos executáveis a testes existentes, executar comandos seguros já configurados e avaliar fluxos, limites, cobertura, clareza, determinismo e proteção contra regressões. Não crie nem altere testes, código, snapshots, fixtures, build ou cobertura nesta etapa; registre lacunas como tarefas `QT` e use `not-applicable` apenas quando não houver comportamento executável ou contrato testável.
+
 Use `dev-pipeline-1-discovery-briefing` quando o usuário quiser iniciar um projeto do zero, organizar sua documentação inicial ou alinhar o contexto antes de especificar features.
 
 Use `dev-pipeline-2-discovery-constitution` quando um briefing já existir e o usuário quiser formalizar princípios de governança, arquitetura, qualidade, acessibilidade ou processo.

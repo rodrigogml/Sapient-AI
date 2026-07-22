@@ -30,8 +30,8 @@ class ReviewPipelineRegistryTest(unittest.TestCase):
 
     def test_current_registry_is_valid(self) -> None:
         registry = pipeline.validate_registry(REGISTRY, PIPELINE_DIRECTORY)
-        self.assertEqual("1.2.0", registry["pipeline_version"])
-        self.assertEqual(5, len(registry["stages"]))
+        self.assertEqual("1.3.0", registry["pipeline_version"])
+        self.assertEqual(6, len(registry["stages"]))
 
     def test_adjacent_stages_follow_registry_order(self) -> None:
         registry = pipeline.validate_registry(REGISTRY, PIPELINE_DIRECTORY)
@@ -40,11 +40,13 @@ class ReviewPipelineRegistryTest(unittest.TestCase):
         third = registry["stages"][2]["id"]
         fourth = registry["stages"][3]["id"]
         fifth = registry["stages"][4]["id"]
+        sixth = registry["stages"][5]["id"]
         self.assertEqual(second, pipeline.adjacent_stage(registry, first, 1)["id"])
         self.assertEqual(second, pipeline.adjacent_stage(registry, third, -1)["id"])
         self.assertEqual(fourth, pipeline.adjacent_stage(registry, third, 1)["id"])
         self.assertEqual(fifth, pipeline.adjacent_stage(registry, fourth, 1)["id"])
-        self.assertIsNone(pipeline.adjacent_stage(registry, fifth, 1))
+        self.assertEqual(sixth, pipeline.adjacent_stage(registry, fifth, 1)["id"])
+        self.assertIsNone(pipeline.adjacent_stage(registry, sixth, 1))
 
     def test_invalid_predecessor_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
