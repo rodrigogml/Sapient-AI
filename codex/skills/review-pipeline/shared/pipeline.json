@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "pipeline_id": "review-pipeline",
-  "pipeline_version": "1.3.0",
+  "pipeline_version": "1.4.0",
   "review_directory": "reviews",
   "review_id_pattern": "^[0-9]{8}_[0-9]{3}$",
   "branch_pattern": "^review-[0-9]{8}_[0-9]{3}$",
@@ -105,6 +105,22 @@
       "applicability": {
         "mode": "always",
         "description": "Audita cobertura comportamental de todo escopo; registra not-applicable apenas quando não houver comportamento executável ou contrato testável."
+      }
+    },
+    {
+      "order": 7,
+      "id": "review-pipeline-7-analysis-contracts-integrations",
+      "lifecycle": "implemented",
+      "predecessor": "review-pipeline-6-quality-tests",
+      "mandatory_checkpoint": true,
+      "skill_directory": "review-pipeline-7-analysis-contracts-integrations",
+      "report": "analysis-contracts-integrations.md",
+      "report_template": "review-pipeline-7-analysis-contracts-integrations/templates/analysis-contracts-integrations.md",
+      "contributes_tasks": true,
+      "task_prefix": "CI",
+      "applicability": {
+        "mode": "always",
+        "description": "Analisa fronteiras e contratos do escopo; registra not-applicable apenas quando não houver fronteira nem contrato de dados, erro ou configuração."
       }
     }
   ]

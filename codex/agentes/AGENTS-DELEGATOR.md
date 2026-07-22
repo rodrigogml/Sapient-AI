@@ -57,6 +57,8 @@ Use `review-pipeline-5-rules-documentation` depois da etapa MySQL para auditar a
 
 Use `review-pipeline-6-quality-tests` depois da etapa de documentação para mapear comportamentos executáveis a testes existentes, executar comandos seguros já configurados e avaliar fluxos, limites, cobertura, clareza, determinismo e proteção contra regressões. Não crie nem altere testes, código, snapshots, fixtures, build ou cobertura nesta etapa; registre lacunas como tarefas `QT` e use `not-applicable` apenas quando não houver comportamento executável ou contrato testável.
 
+Use `review-pipeline-7-analysis-contracts-integrations` depois da qualidade de testes para rastrear fronteiras entre camadas, módulos, APIs, persistência, configuração, eventos e serviços externos, verificando produtores, consumidores, transformações, erros, segurança, transações, resiliência e compatibilidade. A etapa é read-only: não altere contratos nem sistemas externos; registre divergências como tarefas `CI` e use tarefas anteriores quando já cobrirem exatamente o achado.
+
 Use `dev-pipeline-1-discovery-briefing` quando o usuário quiser iniciar um projeto do zero, organizar sua documentação inicial ou alinhar o contexto antes de especificar features.
 
 Use `dev-pipeline-2-discovery-constitution` quando um briefing já existir e o usuário quiser formalizar princípios de governança, arquitetura, qualidade, acessibilidade ou processo.
