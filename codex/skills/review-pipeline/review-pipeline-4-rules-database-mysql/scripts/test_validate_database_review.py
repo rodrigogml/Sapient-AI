@@ -129,8 +129,11 @@ class DatabaseReviewValidatorTest(unittest.TestCase):
     def test_pipeline_version_drift_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             report, discovery, tasks = self.build_artifacts(Path(temporary))
+            current = json.loads(REGISTRY.read_text(encoding="utf-8"))["pipeline_version"]
             discovery.write_text(
-                discovery.read_text(encoding="utf-8").replace('pipeline_version: "1.1.0"', 'pipeline_version: "1.0.0"'),
+                discovery.read_text(encoding="utf-8").replace(
+                    f'pipeline_version: "{current}"', 'pipeline_version: "0.0.0"'
+                ),
                 encoding="utf-8",
             )
             with self.assertRaisesRegex(validator.DatabaseReviewError, "pipeline version"):

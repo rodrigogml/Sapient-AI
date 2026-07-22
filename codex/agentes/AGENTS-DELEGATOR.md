@@ -53,6 +53,8 @@ Use `review-pipeline-3-rules-java-spring-boot` depois da etapa de regras Java qu
 
 Use `review-pipeline-4-rules-database-mysql` depois da etapa Spring Boot quando a revisão ativa incluir ou impactar scripts MySQL, schema, entidades persistidas, nomes físicos JPA/Hibernate ou contratos de banco. Registre a etapa como não aplicável sem evidência MySQL; nunca conecte a banco real, execute migrations, altere updates existentes ou implemente correções estruturais nesta etapa.
 
+Use `review-pipeline-5-rules-documentation` depois da etapa MySQL para auditar a localização, finalidade, formato GFM, atualidade, consistência e impacto da documentação relacionada ao escopo ativo. Registre a etapa como não aplicável apenas quando não houver documento, comportamento, contrato, integração ou decisão que exija documentação; não invente conteúdo nem faça alterações semânticas diretamente nesta etapa.
+
 Use `dev-pipeline-1-discovery-briefing` quando o usuário quiser iniciar um projeto do zero, organizar sua documentação inicial ou alinhar o contexto antes de especificar features.
 
 Use `dev-pipeline-3-specification-specify` quando o usuário quiser descrever e começar o desenvolvimento de uma nova feature que ainda precisa de especificação funcional.
