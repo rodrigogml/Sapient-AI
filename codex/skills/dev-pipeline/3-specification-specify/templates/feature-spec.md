@@ -4,6 +4,14 @@
 **Created**: [DATE]
 **Status**: Draft
 
+## Interface Coverage
+
+| Surface | Type | Actors | Coverage | Functional Behavior | Excluded or Deferred Behavior |
+|---------|------|--------|----------|---------------------|-------------------------------|
+| [canonical surface name] | [CLI/TUI/Desktop/Web/Mobile Web/Android/iOS/Other] | [roles] | [FULL/PARTIAL/DEFERRED/N/A] | [what users can accomplish] | [explicit omissions] |
+
+Do not include frameworks, languages, routes, components or implementation details in this table.
+
 ## User Scenarios & Testing
 
 ### User Story 1 - [Brief Title] (Priority: P1)
