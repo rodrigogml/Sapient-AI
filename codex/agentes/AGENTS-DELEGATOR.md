@@ -61,6 +61,8 @@ Use `review-pipeline-7-analysis-contracts-integrations` depois da qualidade de t
 
 Use `review-pipeline-8-analysis-behavior-bugs` depois da análise de contratos e integrações para investigar defeitos comportamentais por hipóteses com gatilho e impacto concretos, incluindo estados, efeitos parciais, concorrência, transações, repetição, tempo, precisão, persistência, autorização, falhas externas, assincronismo e término. A etapa é read-only: limite reproduções a meios locais, descartáveis e seguros, nunca altere artefatos do projeto ou sistemas externos, registre achados como tarefas `BG` e reutilize uma tarefa anterior quando ela já cobrir exatamente o defeito.
 
+Use `review-pipeline-9-planning-findings-adjudication` depois da análise de bugs e antes de qualquer correção para consolidar todas as tarefas imutáveis, detectar duplicidades, conflitos e dependências, decidir a rota autônoma, dependente do usuário, supersedida, rejeitada ou bloqueada e preparar perguntas e ondas seguras de execução. A etapa é read-only: não crie nem reescreva tarefas, não altere o executor ledger, não implemente correções e nunca presuma aprovação do usuário.
+
 Use `dev-pipeline-1-discovery-briefing` quando o usuário quiser iniciar um projeto do zero, organizar sua documentação inicial ou alinhar o contexto antes de especificar features.
 
 Use `dev-pipeline-2-discovery-constitution` quando um briefing já existir e o usuário quiser formalizar princípios de governança, arquitetura, qualidade, acessibilidade ou processo.
