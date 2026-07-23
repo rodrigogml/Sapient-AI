@@ -12,7 +12,7 @@ Stage order, report ownership, applicability, and task prefixes come from `share
 - A review stage may create the document or append its own block.
 - A review stage must not edit, reorder, delete, or recalculate an earlier block.
 - A block checksum covers its complete body and exposes accidental changes.
-- The final executor preserves original findings and appends adjudication events instead of rewriting them.
+- The final executor preserves original findings and appends checksum-protected `EVT-NNN` events instead of rewriting them.
 
 ## Task fields
 
@@ -43,6 +43,17 @@ Original task definitions are immutable and do not carry mutable checkboxes. Cur
 - `superseded`;
 - `rejected`.
 
+Allowed transitions are:
+
+- no status -> `accepted`, `needs-user-review`, `blocked`, `superseded`, or `rejected`;
+- `needs-user-review` -> `accepted`, `blocked`, or `rejected`;
+- `accepted` -> `in-progress` or `blocked`;
+- `in-progress` -> `completed` or `blocked`;
+- `blocked` -> `accepted`, `needs-user-review`, or `rejected`;
+- `completed`, `superseded`, and `rejected` are terminal.
+
+Every event contains `Timestamp`, `Actor`, `Wave`, `Decision source`, `Summary`, and `Evidence`. Only `agent` and `user` are valid actors. `in-progress` and `completed` require an `EW-NNN` execution wave. User-authored decisions may only record `accepted`, `blocked`, or `rejected`.
+
 ## Required commands
 
 Use `shared/scripts/review_tasks.py`:
@@ -51,6 +62,7 @@ Use `shared/scripts/review_tasks.py`:
 review_tasks.py init --document <tasks.md> --review-id <id> --timestamp <iso>
 review_tasks.py append --document <tasks.md> --stage <skill> --prefix <prefix> --fragment <fragment.md> --timestamp <iso>
 review_tasks.py validate --document <tasks.md>
+review_tasks.py event --document <tasks.md> --task <ID> --status <status> --timestamp <iso> --actor <agent|user> --wave <EW-NNN|none> --decision-source <source> --summary <text> --evidence <text>
 ```
 
 Create fragments from `shared/templates/stage-fragment.md`. A fragment contains only task headings and fields, or the exact line `_No deferred tasks._`.

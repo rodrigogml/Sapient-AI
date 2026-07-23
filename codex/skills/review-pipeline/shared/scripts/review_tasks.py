@@ -8,6 +8,7 @@ import hashlib
 import json
 import re
 import sys
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -16,6 +17,12 @@ REVIEW_ID_RE = re.compile(r"^\d{8}_\d{3}$")
 START_RE = re.compile(r'^<!-- stage:start key="([a-z0-9-]+)" prefix="([A-Z]{2,6})" -->$')
 END_RE = re.compile(r'^<!-- stage:end key="([a-z0-9-]+)" checksum="sha256:([0-9a-f]{64})" -->$')
 TASK_HEADING_RE = re.compile(r"^### ([A-Z]{2,6}-\d{3}) — (.+)$")
+EVENT_START_RE = re.compile(r'^<!-- event:start id="(EVT-\d{3})" task="([A-Z]{2,6}-\d{3})" -->$')
+EVENT_END_RE = re.compile(r'^<!-- event:end id="(EVT-\d{3})" checksum="sha256:([0-9a-f]{64})" -->$')
+EVENT_HEADING_RE = re.compile(
+    r"^### (EVT-\d{3}) — ([A-Z]{2,6}-\d{3}) — "
+    r"(accepted|needs-user-review|in-progress|completed|blocked|superseded|rejected)$"
+)
 REQUIRED_FIELDS = (
     "Rules",
     "Files",
@@ -28,6 +35,17 @@ REQUIRED_FIELDS = (
     "Dependencies",
     "Origin",
 )
+EVENT_REQUIRED_FIELDS = ("Timestamp", "Actor", "Wave", "Decision source", "Summary", "Evidence")
+INITIAL_EVENT_STATUSES = {"accepted", "needs-user-review", "blocked", "superseded", "rejected"}
+EVENT_TRANSITIONS = {
+    "accepted": {"in-progress", "blocked"},
+    "needs-user-review": {"accepted", "blocked", "rejected"},
+    "in-progress": {"completed", "blocked"},
+    "blocked": {"accepted", "needs-user-review", "rejected"},
+    "completed": set(),
+    "superseded": set(),
+    "rejected": set(),
+}
 
 
 class TaskContractError(RuntimeError):
@@ -135,6 +153,86 @@ def stage_blocks(content: str) -> list[tuple[str, str, str, str]]:
     return blocks
 
 
+def ledger_blocks(content: str) -> list[tuple[str, str, str, str]]:
+    marker = "<!-- executor-ledger -->"
+    if content.count(marker) != 1:
+        raise TaskContractError("Executor ledger marker is missing or ambiguous.")
+    lines = content.split(marker, 1)[1].splitlines()
+    blocks: list[tuple[str, str, str, str]] = []
+    index = 0
+    while index < len(lines):
+        if not lines[index].strip():
+            index += 1
+            continue
+        if lines[index].strip() == "_No adjudication events._":
+            if blocks or any(line.strip() for line in lines[index + 1:]):
+                raise TaskContractError("Empty-ledger marker cannot coexist with executor events.")
+            return []
+        start = EVENT_START_RE.fullmatch(lines[index].strip())
+        if not start:
+            raise TaskContractError(f"Invalid executor ledger content: {lines[index]}")
+        body_start = index + 1
+        cursor = body_start
+        while cursor < len(lines) and not EVENT_END_RE.fullmatch(lines[cursor].strip()):
+            cursor += 1
+        if cursor >= len(lines):
+            raise TaskContractError(f"Executor event {start.group(1)} is not closed.")
+        end = EVENT_END_RE.fullmatch(lines[cursor].strip())
+        assert end
+        if end.group(1) != start.group(1):
+            raise TaskContractError(f"Executor event ID mismatch: {start.group(1)} / {end.group(1)}")
+        body = "\n".join(lines[body_start:cursor])
+        blocks.append((start.group(1), start.group(2), body, end.group(2)))
+        index = cursor + 1
+    return blocks
+
+
+def validate_ledger(content: str, task_ids: set[str]) -> tuple[list[dict[str, str]], dict[str, str]]:
+    events: list[dict[str, str]] = []
+    statuses: dict[str, str] = {}
+    for index, (event_id, task_id, body, expected_checksum) in enumerate(ledger_blocks(content), 1):
+        expected_id = f"EVT-{index:03d}"
+        if event_id != expected_id:
+            raise TaskContractError(f"Expected sequential executor event {expected_id}, found {event_id}.")
+        if task_id not in task_ids:
+            raise TaskContractError(f"Executor event {event_id} references unknown task {task_id}.")
+        if checksum(body) != expected_checksum:
+            raise TaskContractError(f"Checksum mismatch for executor event {event_id}.")
+        lines = normalized_body(body).splitlines()
+        heading = EVENT_HEADING_RE.fullmatch(lines[0]) if lines else None
+        if not heading or heading.group(1) != event_id or heading.group(2) != task_id:
+            raise TaskContractError(f"Executor event {event_id} has an invalid heading.")
+        status = heading.group(3)
+        fields = parse_task_fields("\n".join(lines[1:]))
+        missing = [field for field in EVENT_REQUIRED_FIELDS if not fields.get(field)]
+        if missing:
+            raise TaskContractError(f"Executor event {event_id} is missing fields: {', '.join(missing)}")
+        if fields["Actor"] not in {"agent", "user"}:
+            raise TaskContractError(f"Executor event {event_id} has invalid Actor.")
+        try:
+            datetime.fromisoformat(fields["Timestamp"])
+        except ValueError as exc:
+            raise TaskContractError(f"Executor event {event_id} has invalid Timestamp.") from exc
+        if fields["Actor"] == "user" and status not in {"accepted", "blocked", "rejected"}:
+            raise TaskContractError(f"User actor cannot record status {status}.")
+        wave = fields["Wave"]
+        if wave != "none" and not re.fullmatch(r"EW-\d{3}", wave):
+            raise TaskContractError(f"Executor event {event_id} has invalid Wave.")
+        if status in {"in-progress", "completed"} and wave == "none":
+            raise TaskContractError(f"Executor event {event_id} status {status} requires a wave.")
+        if status in {"needs-user-review", "superseded", "rejected"} and wave != "none":
+            raise TaskContractError(f"Executor event {event_id} status {status} cannot use a wave.")
+        previous = statuses.get(task_id)
+        allowed = INITIAL_EVENT_STATUSES if previous is None else EVENT_TRANSITIONS[previous]
+        if status not in allowed:
+            raise TaskContractError(
+                f"Invalid executor transition for {task_id}: {previous or 'none'} -> {status}."
+            )
+        events.append({"id": event_id, "task": task_id, "status": status, **fields})
+        statuses[task_id] = status
+    return events, statuses
+
+
 def validate_document(path: Path) -> dict[str, Any]:
     if not path.is_file():
         raise TaskContractError(f"tasks.md not found: {path}")
@@ -150,8 +248,8 @@ def validate_document(path: Path) -> dict[str, Any]:
         raise TaskContractError("schema_version/status must be 1/open.")
     if "## Stage Contributions" not in content or "## Executor Ledger" not in content:
         raise TaskContractError("Required tasks.md sections are missing.")
-    if "<!-- executor-ledger -->" not in content:
-        raise TaskContractError("Executor ledger marker is missing.")
+    if content.count("<!-- executor-ledger -->") != 1:
+        raise TaskContractError("Executor ledger marker is missing or ambiguous.")
 
     keys: set[str] = set()
     prefixes: set[str] = set()
@@ -167,7 +265,11 @@ def validate_document(path: Path) -> dict[str, Any]:
         keys.add(key)
         prefixes.add(prefix)
         task_ids.update(ids)
-    return {"review_id": data["review_id"], "stages": keys, "prefixes": prefixes, "task_ids": task_ids}
+    events, task_statuses = validate_ledger(content, task_ids)
+    return {
+        "review_id": data["review_id"], "stages": keys, "prefixes": prefixes,
+        "task_ids": task_ids, "events": events, "task_statuses": task_statuses,
+    }
 
 
 def render_document(review_id: str, timestamp: str) -> str:
@@ -232,6 +334,59 @@ def append_stage(path: Path, stage: str, prefix: str, fragment_path: Path, times
     validate_document(path)
 
 
+def render_event(
+    event_id: str,
+    task_id: str,
+    status: str,
+    timestamp: str,
+    actor: str,
+    wave: str,
+    decision_source: str,
+    summary: str,
+    evidence: str,
+) -> str:
+    return normalized_body("\n".join([
+        f"### {event_id} — {task_id} — {status}", "",
+        f"**Timestamp**: {timestamp}", f"**Actor**: {actor}", f"**Wave**: {wave}",
+        f"**Decision source**: {decision_source}", f"**Summary**: {summary}",
+        f"**Evidence**: {evidence}",
+    ]))
+
+
+def append_event(
+    path: Path,
+    task_id: str,
+    status: str,
+    timestamp: str,
+    actor: str,
+    wave: str,
+    decision_source: str,
+    summary: str,
+    evidence: str,
+) -> str:
+    state = validate_document(path)
+    event_id = f"EVT-{len(state['events']) + 1:03d}"
+    body = render_event(
+        event_id, task_id, status, timestamp, actor, wave, decision_source, summary, evidence,
+    )
+    block = (
+        f'<!-- event:start id="{event_id}" task="{task_id}" -->\n'
+        f'{body}'
+        f'<!-- event:end id="{event_id}" checksum="sha256:{checksum(body)}" -->\n'
+    )
+    content = replace_updated_at(path.read_text(encoding="utf-8"), timestamp)
+    marker = "<!-- executor-ledger -->"
+    before, ledger = content.split(marker, 1)
+    if ledger.strip() == "_No adjudication events._":
+        updated = before + marker + "\n\n" + block
+    else:
+        updated = content.rstrip() + "\n\n" + block
+    validate_ledger(updated, set(state["task_ids"]))
+    path.write_text(updated, encoding="utf-8", newline="\n")
+    validate_document(path)
+    return event_id
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     subparsers = parser.add_subparsers(dest="command", required=True)
@@ -247,6 +402,19 @@ def build_parser() -> argparse.ArgumentParser:
     append_parser.add_argument("--timestamp", required=True)
     validate_parser = subparsers.add_parser("validate")
     validate_parser.add_argument("--document", type=Path, required=True)
+    event_parser = subparsers.add_parser("event")
+    event_parser.add_argument("--document", type=Path, required=True)
+    event_parser.add_argument("--task", required=True)
+    event_parser.add_argument(
+        "--status", required=True,
+        choices=("accepted", "needs-user-review", "in-progress", "completed", "blocked", "superseded", "rejected"),
+    )
+    event_parser.add_argument("--timestamp", required=True)
+    event_parser.add_argument("--actor", required=True, choices=("agent", "user"))
+    event_parser.add_argument("--wave", required=True)
+    event_parser.add_argument("--decision-source", required=True)
+    event_parser.add_argument("--summary", required=True)
+    event_parser.add_argument("--evidence", required=True)
     return parser
 
 
@@ -257,9 +425,15 @@ def main() -> int:
             initialize(args.document, args.review_id, args.timestamp)
         elif args.command == "append":
             append_stage(args.document, args.stage, args.prefix, args.fragment, args.timestamp)
-        else:
+        elif args.command == "validate":
             state = validate_document(args.document)
             print(json.dumps({key: sorted(value) if isinstance(value, set) else value for key, value in state.items()}, indent=2))
+        else:
+            event_id = append_event(
+                args.document, args.task, args.status, args.timestamp, args.actor, args.wave,
+                args.decision_source, args.summary, args.evidence,
+            )
+            print(event_id)
         return 0
     except (OSError, TaskContractError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)

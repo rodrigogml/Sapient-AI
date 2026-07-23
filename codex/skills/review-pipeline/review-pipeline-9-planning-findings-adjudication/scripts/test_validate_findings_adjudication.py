@@ -248,10 +248,10 @@ class FindingsAdjudicationValidatorTest(unittest.TestCase):
     def test_existing_executor_event_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             report, discovery, tasks = self.build_artifacts(Path(temporary))
-            tasks.write_text(
-                tasks.read_text(encoding="utf-8").replace(
-                    "_No adjudication events._", "### Event 001\n\nRJ-001 accepted."
-                ), encoding="utf-8",
+            tasks_module = validator.load_module(TASKS_SCRIPT, "review_tasks_existing_event")
+            tasks_module.append_event(
+                tasks, "RJ-001", "accepted", "2026-07-22T12:00:00-03:00", "agent", "none",
+                "findings-adjudication.md#RJ-001", "accept bounded task", "adjudication route autonomous",
             )
             with self.assertRaisesRegex(validator.FindingsAdjudicationError, "ledger must be untouched"):
                 self.validate(report, discovery, tasks)

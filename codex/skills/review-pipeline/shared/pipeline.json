@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "pipeline_id": "review-pipeline",
-  "pipeline_version": "1.6.0",
+  "pipeline_version": "1.7.0",
   "review_directory": "reviews",
   "review_id_pattern": "^[0-9]{8}_[0-9]{3}$",
   "branch_pattern": "^review-[0-9]{8}_[0-9]{3}$",
@@ -153,6 +153,22 @@
       "applicability": {
         "mode": "always",
         "description": "Consolida e adjudica todas as tarefas imutáveis, separando execução autônoma de decisões que exigem o usuário; não cria tarefas nem implementa correções."
+      }
+    },
+    {
+      "order": 10,
+      "id": "review-pipeline-10-execution-corrections",
+      "lifecycle": "implemented",
+      "predecessor": "review-pipeline-9-planning-findings-adjudication",
+      "mandatory_checkpoint": true,
+      "skill_directory": "review-pipeline-10-execution-corrections",
+      "report": "corrections-execution.md",
+      "report_template": "review-pipeline-10-execution-corrections/templates/corrections-execution.md",
+      "contributes_tasks": false,
+      "task_prefix": null,
+      "applicability": {
+        "mode": "always",
+        "description": "Executa correções adjudicadas, registra decisões e evidências no ledger append-only e conclui ou bloqueia o ciclo sem inferir aprovação do usuário."
       }
     }
   ]

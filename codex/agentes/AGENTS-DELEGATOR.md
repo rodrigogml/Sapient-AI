@@ -63,6 +63,8 @@ Use `review-pipeline-8-analysis-behavior-bugs` depois da análise de contratos e
 
 Use `review-pipeline-9-planning-findings-adjudication` depois da análise de bugs e antes de qualquer correção para consolidar todas as tarefas imutáveis, detectar duplicidades, conflitos e dependências, decidir a rota autônoma, dependente do usuário, supersedida, rejeitada ou bloqueada e preparar perguntas e ondas seguras de execução. A etapa é read-only: não crie nem reescreva tarefas, não altere o executor ledger, não implemente correções e nunca presuma aprovação do usuário.
 
+Use `review-pipeline-10-execution-corrections` depois da adjudicação quando o usuário quiser implementar ou retomar as correções autorizadas da revisão. Antes de alterar o projeto, obtenha respostas explícitas para todas as perguntas de decisão; execute tarefas aceitas em ondas dependentes, valide cada resultado e registre somente eventos checksum-protected no executor ledger. Nunca infira aprovação, edite achados/eventos anteriores, amplie o escopo silenciosamente, execute ações externas/destrutivas sem autoridade separada, feche uma revisão com pendências nem crie PR ou merge sem autorização.
+
 Use `dev-pipeline-1-discovery-briefing` quando o usuário quiser iniciar um projeto do zero, organizar sua documentação inicial ou alinhar o contexto antes de especificar features.
 
 Use `dev-pipeline-2-discovery-constitution` quando um briefing já existir e o usuário quiser formalizar princípios de governança, arquitetura, qualidade, acessibilidade ou processo.

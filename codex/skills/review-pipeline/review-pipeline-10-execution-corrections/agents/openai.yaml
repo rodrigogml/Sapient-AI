@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review 10 - Execute Corrections"
+  short_description: "Execute adjudicated review corrections safely"
+  default_prompt: "Use $review-pipeline-10-execution-corrections to execute the approved corrections for the active review."

@@ -57,6 +57,8 @@ class ReviewTasksTest(unittest.TestCase):
         self.append()
         state = review_tasks.validate_document(self.document)
         self.assertEqual({"RJ-001"}, state["task_ids"])
+        self.assertEqual([], state["events"])
+        self.assertEqual({}, state["task_statuses"])
 
     def test_empty_contribution_is_valid(self) -> None:
         self.append("_No deferred tasks._\n")
@@ -90,6 +92,59 @@ class ReviewTasksTest(unittest.TestCase):
     def test_missing_task_field_is_rejected(self) -> None:
         with self.assertRaisesRegex(review_tasks.TaskContractError, "Origin"):
             self.append(task_fragment().replace("**Origin**: rules-java-code.md#JCR-018\n", ""))
+
+    def event(self, status: str, *, actor: str = "agent", wave: str = "none") -> str:
+        return review_tasks.append_event(
+            self.document, "RJ-001", status, "2026-07-17T12:00:00-03:00", actor, wave,
+            "findings-adjudication.md#RJ-001", f"record {status}", f"evidence for {status}",
+        )
+
+    def test_valid_executor_lifecycle_is_append_only(self) -> None:
+        self.append()
+        self.assertEqual("EVT-001", self.event("accepted"))
+        self.assertEqual("EVT-002", self.event("in-progress", wave="EW-001"))
+        self.assertEqual("EVT-003", self.event("completed", wave="EW-001"))
+        state = review_tasks.validate_document(self.document)
+        self.assertEqual("completed", state["task_statuses"]["RJ-001"])
+        self.assertEqual(3, len(state["events"]))
+
+    def test_user_can_accept_pending_review(self) -> None:
+        self.append()
+        self.event("needs-user-review")
+        self.event("accepted", actor="user")
+        self.assertEqual("accepted", review_tasks.validate_document(self.document)["task_statuses"]["RJ-001"])
+
+    def test_invalid_transition_is_rejected(self) -> None:
+        self.append()
+        self.event("accepted")
+        before = self.document.read_bytes()
+        with self.assertRaisesRegex(review_tasks.TaskContractError, "accepted -> completed"):
+            self.event("completed", wave="EW-001")
+        self.assertEqual(before, self.document.read_bytes())
+
+    def test_terminal_status_cannot_be_reopened(self) -> None:
+        self.append()
+        self.event("superseded")
+        with self.assertRaisesRegex(review_tasks.TaskContractError, "superseded -> accepted"):
+            self.event("accepted")
+
+    def test_event_checksum_detects_mutation(self) -> None:
+        self.append()
+        self.event("accepted")
+        self.document.write_text(
+            self.document.read_text(encoding="utf-8").replace("record accepted", "changed decision"),
+            encoding="utf-8",
+        )
+        with self.assertRaisesRegex(review_tasks.TaskContractError, "Checksum mismatch for executor event"):
+            review_tasks.validate_document(self.document)
+
+    def test_unknown_task_event_is_rejected(self) -> None:
+        self.append()
+        with self.assertRaisesRegex(review_tasks.TaskContractError, "unknown task"):
+            review_tasks.append_event(
+                self.document, "RJ-999", "accepted", "2026-07-17T12:00:00-03:00", "agent", "none",
+                "adjudication", "summary", "evidence",
+            )
 
 
 if __name__ == "__main__":
