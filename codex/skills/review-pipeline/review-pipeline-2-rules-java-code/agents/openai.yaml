@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review Pipeline - 2. Rules Java Code"
+  short_description: "Review Java code against repository rules"
+  default_prompt: "Use $review-pipeline-2-rules-java-code to review the active Java scope, fix safe violations, and record deferred tasks."

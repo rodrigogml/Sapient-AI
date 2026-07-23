@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review 7 - Contracts and Integrations"
+  short_description: "Analyze contracts and integration boundaries"
+  default_prompt: "Use $review-pipeline-7-analysis-contracts-integrations to analyze contracts and integrations in the active review scope."

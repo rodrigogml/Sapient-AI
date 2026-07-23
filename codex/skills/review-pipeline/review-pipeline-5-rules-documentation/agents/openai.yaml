@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review 5 - Documentation Rules"
+  short_description: "Review documentation rules and consistency"
+  default_prompt: "Use $review-pipeline-5-rules-documentation to review documentation compliance for the active review scope."

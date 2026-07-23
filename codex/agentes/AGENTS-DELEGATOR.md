@@ -45,6 +45,26 @@ Se houver conflito entre agentes, aplique a instrução mais específica. Se o c
 
 ## Delegação de Skills
 
+Use `review-pipeline-1-starting-discovery` quando o usuário quiser iniciar uma nova revisão progressiva de código, estudar o repositório para escolher automaticamente um escopo ainda pouco revisado ou criar o ciclo inicial em `reviews/`. Não use para continuar uma revisão já iniciada nem para revisar diretamente um pull request.
+
+Use `review-pipeline-2-rules-java-code` quando existir uma revisão ativa e o usuário quiser verificar os arquivos Java do escopo contra regras de escrita, nomenclatura, estrutura, Javadoc, modelos, utility classes e testes. Não use as regras Java para arquivos de outras linguagens nem para executar as refatorações complexas encontradas.
+
+Use `review-pipeline-3-rules-java-spring-boot` depois da etapa de regras Java quando a revisão ativa intersectar um projeto Spring Boot e precisar validar estrutura Maven, configurações, packages, dependências entre camadas, transações, persistência, REST, testes e i18n. Registre a etapa como não aplicável quando não houver evidência de Spring Boot; não execute refatorações arquiteturais nem exponha valores de configuração.
+
+Use `review-pipeline-4-rules-database-mysql` depois da etapa Spring Boot quando a revisão ativa incluir ou impactar scripts MySQL, schema, entidades persistidas, nomes físicos JPA/Hibernate ou contratos de banco. Registre a etapa como não aplicável sem evidência MySQL; nunca conecte a banco real, execute migrations, altere updates existentes ou implemente correções estruturais nesta etapa.
+
+Use `review-pipeline-5-rules-documentation` depois da etapa MySQL para auditar a localização, finalidade, formato GFM, atualidade, consistência e impacto da documentação relacionada ao escopo ativo. Registre a etapa como não aplicável apenas quando não houver documento, comportamento, contrato, integração ou decisão que exija documentação; não invente conteúdo nem faça alterações semânticas diretamente nesta etapa.
+
+Use `review-pipeline-6-quality-tests` depois da etapa de documentação para mapear comportamentos executáveis a testes existentes, executar comandos seguros já configurados e avaliar fluxos, limites, cobertura, clareza, determinismo e proteção contra regressões. Não crie nem altere testes, código, snapshots, fixtures, build ou cobertura nesta etapa; registre lacunas como tarefas `QT` e use `not-applicable` apenas quando não houver comportamento executável ou contrato testável.
+
+Use `review-pipeline-7-analysis-contracts-integrations` depois da qualidade de testes para rastrear fronteiras entre camadas, módulos, APIs, persistência, configuração, eventos e serviços externos, verificando produtores, consumidores, transformações, erros, segurança, transações, resiliência e compatibilidade. A etapa é read-only: não altere contratos nem sistemas externos; registre divergências como tarefas `CI` e use tarefas anteriores quando já cobrirem exatamente o achado.
+
+Use `review-pipeline-8-analysis-behavior-bugs` depois da análise de contratos e integrações para investigar defeitos comportamentais por hipóteses com gatilho e impacto concretos, incluindo estados, efeitos parciais, concorrência, transações, repetição, tempo, precisão, persistência, autorização, falhas externas, assincronismo e término. A etapa é read-only: limite reproduções a meios locais, descartáveis e seguros, nunca altere artefatos do projeto ou sistemas externos, registre achados como tarefas `BG` e reutilize uma tarefa anterior quando ela já cobrir exatamente o defeito.
+
+Use `review-pipeline-9-planning-findings-adjudication` depois da análise de bugs e antes de qualquer correção para consolidar todas as tarefas imutáveis, detectar duplicidades, conflitos e dependências, decidir a rota autônoma, dependente do usuário, supersedida, rejeitada ou bloqueada e preparar perguntas e ondas seguras de execução. A etapa é read-only: não crie nem reescreva tarefas, não altere o executor ledger, não implemente correções e nunca presuma aprovação do usuário.
+
+Use `review-pipeline-10-execution-corrections` depois da adjudicação quando o usuário quiser implementar ou retomar as correções autorizadas da revisão. Antes de alterar o projeto, obtenha respostas explícitas para todas as perguntas de decisão; execute tarefas aceitas em ondas dependentes, valide cada resultado e registre somente eventos checksum-protected no executor ledger. Nunca infira aprovação, edite achados/eventos anteriores, amplie o escopo silenciosamente, execute ações externas/destrutivas sem autoridade separada, feche uma revisão com pendências nem crie PR ou merge sem autorização.
+
 Use `dev-pipeline-1-discovery-briefing` quando o usuário quiser iniciar um projeto do zero, organizar sua documentação inicial ou alinhar o contexto antes de especificar features.
 
 Use `dev-pipeline-2-discovery-constitution` quando um briefing já existir e o usuário quiser formalizar princípios de governança, arquitetura, qualidade, acessibilidade ou processo.

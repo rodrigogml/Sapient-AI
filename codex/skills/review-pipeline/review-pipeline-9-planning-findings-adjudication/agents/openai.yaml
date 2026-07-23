@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review 9 - Findings Adjudication"
+  short_description: "Consolidate and route review findings safely"
+  default_prompt: "Use $review-pipeline-9-planning-findings-adjudication to consolidate and route all tasks in the active review."

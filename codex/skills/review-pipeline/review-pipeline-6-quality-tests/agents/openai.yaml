@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review 6 - Test Quality"
+  short_description: "Review behavioral test quality and coverage"
+  default_prompt: "Use $review-pipeline-6-quality-tests to audit behavioral test quality for the active review scope."

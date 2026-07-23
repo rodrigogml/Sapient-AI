@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review Pipeline - 1. Starting Discovery"
+  short_description: "Initialize a safe, traceable code review cycle"
+  default_prompt: "Use $review-pipeline-1-starting-discovery to select a code scope and initialize a review cycle from main."

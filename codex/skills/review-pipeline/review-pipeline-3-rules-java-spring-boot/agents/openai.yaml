@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review Pipeline - 3. Rules Java Spring Boot"
+  short_description: "Review Spring Boot rules and architecture"
+  default_prompt: "Use $review-pipeline-3-rules-java-spring-boot to review the active Spring Boot scope and defer complex findings."
