@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review 8 - Behavioral Bugs"
+  short_description: "Analyze complex behavioral bug candidates"
+  default_prompt: "Use $review-pipeline-8-analysis-behavior-bugs to investigate behavioral bugs in the active review scope."

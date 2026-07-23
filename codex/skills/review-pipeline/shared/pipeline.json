@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "pipeline_id": "review-pipeline",
-  "pipeline_version": "1.4.0",
+  "pipeline_version": "1.5.0",
   "review_directory": "reviews",
   "review_id_pattern": "^[0-9]{8}_[0-9]{3}$",
   "branch_pattern": "^review-[0-9]{8}_[0-9]{3}$",
@@ -121,6 +121,22 @@
       "applicability": {
         "mode": "always",
         "description": "Analisa fronteiras e contratos do escopo; registra not-applicable apenas quando não houver fronteira nem contrato de dados, erro ou configuração."
+      }
+    },
+    {
+      "order": 8,
+      "id": "review-pipeline-8-analysis-behavior-bugs",
+      "lifecycle": "implemented",
+      "predecessor": "review-pipeline-7-analysis-contracts-integrations",
+      "mandatory_checkpoint": true,
+      "skill_directory": "review-pipeline-8-analysis-behavior-bugs",
+      "report": "analysis-behavior-bugs.md",
+      "report_template": "review-pipeline-8-analysis-behavior-bugs/templates/analysis-behavior-bugs.md",
+      "contributes_tasks": true,
+      "task_prefix": "BG",
+      "applicability": {
+        "mode": "always",
+        "description": "Analisa comportamento executável e falhas do escopo; registra not-applicable apenas quando não houver código, configuração ou contrato com efeito em runtime."
       }
     }
   ]

@@ -59,6 +59,8 @@ Use `review-pipeline-6-quality-tests` depois da etapa de documentação para map
 
 Use `review-pipeline-7-analysis-contracts-integrations` depois da qualidade de testes para rastrear fronteiras entre camadas, módulos, APIs, persistência, configuração, eventos e serviços externos, verificando produtores, consumidores, transformações, erros, segurança, transações, resiliência e compatibilidade. A etapa é read-only: não altere contratos nem sistemas externos; registre divergências como tarefas `CI` e use tarefas anteriores quando já cobrirem exatamente o achado.
 
+Use `review-pipeline-8-analysis-behavior-bugs` depois da análise de contratos e integrações para investigar defeitos comportamentais por hipóteses com gatilho e impacto concretos, incluindo estados, efeitos parciais, concorrência, transações, repetição, tempo, precisão, persistência, autorização, falhas externas, assincronismo e término. A etapa é read-only: limite reproduções a meios locais, descartáveis e seguros, nunca altere artefatos do projeto ou sistemas externos, registre achados como tarefas `BG` e reutilize uma tarefa anterior quando ela já cobrir exatamente o defeito.
+
 Use `dev-pipeline-1-discovery-briefing` quando o usuário quiser iniciar um projeto do zero, organizar sua documentação inicial ou alinhar o contexto antes de especificar features.
 
 Use `dev-pipeline-2-discovery-constitution` quando um briefing já existir e o usuário quiser formalizar princípios de governança, arquitetura, qualidade, acessibilidade ou processo.
