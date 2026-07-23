@@ -170,8 +170,12 @@ flowchart TD
     A["1. Starting Discovery"] --> B["2. Rules Java Code"]
     B --> C["3. Rules Java Spring Boot"]
     C --> D["4. Rules Database MySQL"]
-    D --> E["Proximas etapas de revisao"]
-    E --> F["Correcao e validacao final"]
+    D --> E["5. Rules Documentation"]
+    E --> F["6. Quality Tests"]
+    F --> G["7. Contracts and Integrations"]
+    G --> H["8. Behavior and Bugs"]
+    H --> I["9. Findings Adjudication"]
+    I --> J["10. Execution Corrections"]
 ```
 
 As etapas disponiveis sao:
@@ -180,6 +184,12 @@ As etapas disponiveis sao:
 - `review-pipeline-2-rules-java-code`: revisa exclusivamente os arquivos Java do escopo contra regras vigentes, corrige violacoes locais de baixo risco e registra trabalho complexo em `reviews/YYYYMMDD_XXX/tasks.md`.
 - `review-pipeline-3-rules-java-spring-boot`: revisa projetos Spring Boot intersectados pelo escopo quanto a estrutura Maven, configuracao, arquitetura de packages e camadas, transacoes, persistencia, REST, testes e i18n; correcoes complexas viram tarefas `RS` imutaveis.
 - `review-pipeline-4-rules-database-mysql`: revisa scripts, schemas, mapeamentos persistentes, init, updates, versionamento e multi-tenancy MySQL; mudancas semanticas ou historicas viram tarefas `RD` imutaveis.
+- `review-pipeline-5-rules-documentation`: verifica localizacao, finalidade, formato, atualidade e consistencia da documentacao relacionada ao escopo; pendencias viram tarefas `DC` imutaveis.
+- `review-pipeline-6-quality-tests`: avalia cobertura comportamental, limites, clareza, determinismo e protecao contra regressoes sem alterar testes nesta etapa; lacunas viram tarefas `QT` imutaveis.
+- `review-pipeline-7-analysis-contracts-integrations`: rastreia contratos entre camadas, modulos, APIs, persistencia, configuracao, eventos e servicos externos; divergencias viram tarefas `CI` imutaveis.
+- `review-pipeline-8-analysis-behavior-bugs`: investiga defeitos comportamentais por hipoteses e evidencias locais seguras; achados viram tarefas `BG` imutaveis.
+- `review-pipeline-9-planning-findings-adjudication`: consolida achados, dependencias, conflitos e riscos, separando execucao autonoma das decisoes que exigem o usuario.
+- `review-pipeline-10-execution-corrections`: executa as correcoes autorizadas em ondas, registra eventos imutaveis, valida os resultados e conclui ou bloqueia o ciclo.
 
 O diretorio `shared/` define o contrato append-only e o validador de `tasks.md` usado por todas as etapas. O arquivo `shared/pipeline.json` e a fonte unica da ordem, predecessores, relatorios, aplicabilidade e prefixos; cada discovery fixa a versao do pipeline usada no ciclo. As proximas skills serao adicionadas progressivamente, mantendo o mesmo baseline e escopo registrados no discovery.
 
@@ -206,6 +216,33 @@ claude/
 Markdown e o formato principal para instrucoes, documentacao e definicoes legiveis.
 
 Outros formatos, como JSON, YAML, TOML ou scripts de apoio, podem ser usados quando forem exigidos por uma plataforma, agent, skill ou fluxo de trabalho.
+
+## Versionamento e Releases
+
+Este repositorio distribui instrucoes e definicoes versionadas, nao uma aplicacao executavel. Uma release consiste exclusivamente em uma tag Git que identifica um estado fechado do branch `main`.
+
+- O formato da tag e `VMAJOR.MINOR.REVISION`, com `V` maiusculo, por exemplo `V1.0.0`.
+- Nao sao gerados ou publicados binarios, pacotes, arquivos compactados ou outros artefatos.
+- Nao e necessario criar um objeto GitHub Release; a tag Git e a referencia oficial da versao.
+- A versao inicial, quando ainda nao existir nenhuma tag valida, e `V1.0.0`.
+- Uma tag publicada e imutavel: nao deve ser movida, recriada ou reutilizada. Qualquer correcao exige uma nova versao.
+
+O incremento segue estas regras:
+
+- `MAJOR`: alteracoes amplas, reorganizacoes relevantes ou mudancas incompativeis; zera `MINOR` e `REVISION`.
+- `MINOR`: novas instrucoes, agents, skills ou capacidades compativeis; zera `REVISION`.
+- `REVISION`: correcoes e refinamentos compativeis que nao ampliam substancialmente as capacidades.
+
+O procedimento de release e:
+
+1. Integrar as alteracoes ao `main` exclusivamente por pull request.
+2. Confirmar que o `main` local esta limpo e sincronizado com `origin/main`.
+3. Identificar a maior tag valida e calcular a proxima versao conforme o impacto das alteracoes.
+4. Criar uma tag anotada no commit integrado: `git tag -a VMAJOR.MINOR.REVISION -m "Release VMAJOR.MINOR.REVISION"`.
+5. Publicar somente a nova tag: `git push origin VMAJOR.MINOR.REVISION`.
+
+> [!NOTE]
+> A versao da release do repositorio e independente das versoes internas de contratos ou pipelines. Por exemplo, a versao registrada em `review-pipeline/shared/pipeline.json` controla a compatibilidade daquele fluxo e nao substitui a tag da release.
 
 ## Padroes de Qualidade
 
