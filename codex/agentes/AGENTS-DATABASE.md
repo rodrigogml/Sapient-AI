@@ -125,6 +125,16 @@ SELECT 'YYYYMMDDXXX' AS version;
 ## Multi-Tenancy
 
 - Aplique estas regras quando o projeto declarar schemas global/tenant.
+- Em aplicações multi-tenant com scripts globais e de tenant, use a estrutura:
+  - `src/main/resources/db/global/init/`
+  - `src/main/resources/db/global/update/`
+  - `src/main/resources/db/tenant/init/`
+  - `src/main/resources/db/tenant/update/`
+- Dentro de cada pasta `init`, preserve a mesma organização de scripts definida em **Scripts de Criação**.
+- Cada escopo deve possuir catálogo de updates e view `databaseVersion` independentes.
+- Nunca combine scripts globais e de tenant na mesma execução ou no mesmo catálogo de locations.
+- Aplicações com um único banco podem continuar usando diretamente `src/main/resources/db/init/` e
+  `src/main/resources/db/update/`.
 - Schema global pode ser referenciado por schema tenant; o inverso é proibido.
 - FK tenant -> global deve declarar `ON DELETE SET NULL` quando o vínculo for opcional.
 - FK tenant -> global deve declarar `ON DELETE CASCADE` quando o filho não puder existir sem o pai.

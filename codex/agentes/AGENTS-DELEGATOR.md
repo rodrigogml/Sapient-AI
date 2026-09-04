@@ -18,7 +18,8 @@ Essa leitura deve ocorrer antes da primeira alteração local e antes do encerra
 
 Leia `AGENTS-DATABASE.md` quando:
 - a tarefa envolver criação ou alteração de scripts SQL;
-- a tarefa envolver arquivos em `src/main/resources/db/init/` ou `src/main/resources/db/update/`;
+- a tarefa envolver arquivos em `src/main/resources/db/init/`, `src/main/resources/db/update/`,
+  `src/main/resources/db/global/` ou `src/main/resources/db/tenant/`;
 - a tarefa envolver banco de dados MySQL;
 - a tarefa envolver modelagem de schemas, tabelas, colunas, constraints, PKs, FKs, índices, views, procedures, functions, triggers ou events;
 - a tarefa envolver entidades persistidas com impacto em banco de dados;
